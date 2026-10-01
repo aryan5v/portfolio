@@ -1,148 +1,95 @@
-"use client";
-
-import React from "react";
+import type { ReactNode } from "react";
 import Image from "next/image";
-import { motion } from "framer-motion";
-import { TextScramble } from "@/components/ui/text-scramble";
-import {
-  SiAmazonwebservices,
-  SiDocker,
-  SiFastapi,
-  SiGit,
-  SiHuggingface,
-  SiLinux,
-  SiNextdotjs,
-  SiNumpy,
-  SiOpencv,
-  SiPandas,
-  SiPostgresql,
-  SiPytorch,
-  SiReact,
-  SiRedis,
-  SiScikitlearn,
-  SiTypescript,
-  SiWeightsandbiases,
-  SiX,
-} from "react-icons/si";
-import {
-  ArrowUpRight,
-  ChevronDown,
-  FileText,
-  Github,
-  Linkedin,
-  Mail,
-  MapPin,
-} from "lucide-react";
+import { SiX } from "react-icons/si";
+import { ArrowUpRight, FileText, Github, Linkedin, Mail } from "lucide-react";
+import { HeroBackground } from "@/components/hero-background";
 
-const navLinks = [
-  { label: "GITHUB", href: "https://github.com/aryan5v", icon: Github },
-  {
-    label: "LINKEDIN",
-    href: "https://www.linkedin.com/in/aryan-kumar01",
-    icon: Linkedin,
-  },
-  { label: "MAIL", href: "mailto:1@aryank.xyz", icon: Mail },
-  { label: "TWITTER", href: "https://x.com/aryan_xv", icon: SiX },
-  { label: "RESUME", href: "/resume_aryan.pdf", icon: FileText },
+const socialLinks = [
+  { label: "GitHub", href: "https://github.com/aryan5v", icon: Github, color: "text-[#5c4667]" },
+  { label: "LinkedIn", href: "https://www.linkedin.com/in/aryan-kumar01", icon: Linkedin, color: "text-[#0a66c2]" },
+  { label: "Email", href: "mailto:1@aryank.xyz", icon: Mail, color: "text-[#a65336]" },
+  { label: "X", href: "https://x.com/aryan_xv", icon: SiX, color: "text-[#333c43]" },
+  { label: "Resume", href: "/resume_aryan.pdf", icon: FileText, color: "text-[#607345]" },
 ];
 
 const prLinks = [
-  {
-    label: "FastVideo #1244",
-    href: "https://github.com/hao-ai-lab/FastVideo/pull/1244",
-  },
-  {
-    label: "FastVideo #1307",
-    href: "https://github.com/hao-ai-lab/FastVideo/pull/1307",
-  },
-  {
-    label: "FastVideo #1363",
-    href: "https://github.com/hao-ai-lab/FastVideo/pull/1363",
-  },
+  { label: "FastVideo #1244", href: "https://github.com/hao-ai-lab/FastVideo/pull/1244" },
+  { label: "FastVideo #1307", href: "https://github.com/hao-ai-lab/FastVideo/pull/1307" },
+  { label: "FastVideo #1363", href: "https://github.com/hao-ai-lab/FastVideo/pull/1363" },
 ];
+
+const schoolLogo = "/462-4626870_san-jose-state-university-spartan-png-download-spartans-removebg-preview.png";
 
 const experience = [
   {
-    company: "BOARDWALKTECH",
-    role: "ML & Software Engineer / AI Engineering Intern",
-    date: "2025 - Present",
-    description:
-      "Production AI systems for enterprise workflows: agents, LLM-integrated software, data automation, evaluation, and deployment.",
-    href: "https://www.boardwalktech.com",
+    company: "Boardwalktech",
     logo: "/boardwalktech_logo-2-removebg-preview.png",
+    role: "Member of Technical Staff",
+    date: "Aug 2025 – Present",
+    type: "Internship",
+    location: "Palo Alto, California · Hybrid",
+    description: "Full Stack - ML - A bit of TPM. Production AI systems for enterprise workflows: agents, LLM-integrated software, data automation, evaluation, and deployment.",
+    href: "https://www.boardwalktech.com",
   },
   {
-    company: "UL SOLUTIONS",
-    role: "Software & Data Intern",
-    date: "2025",
-    description:
-      "Data pipelines, validation, and automation for compliance workflows.",
-    href: "https://www.ul.com",
-    logo: "/logos/ul-solutions.svg",
+    company: "UC San Diego",
+    logo: "/logos/ucsd.png",
+    role: "Research Intern - HAO AI Lab",
+    date: "Mar 2026 – Present",
+    type: "",
+    location: "Remote",
+    description: "Working on video diffusion models and the software around them through FastVideo.",
+    href: "https://haoailab.com",
   },
   {
-    company: "SJSU RESEARCH FOUNDATION",
+    company: "San José State University",
+    logo: schoolLogo,
+    role: "Data Analyst Intern",
+    date: "Feb 2025 – May 2026",
+    type: "Internship",
+    location: "San Jose, California",
+    description: "",
+    href: "https://www.sjsu.edu",
+  },
+  {
+    company: "San José State University Research Foundation",
+    logo: schoolLogo,
     role: "Research Assistant",
-    date: "2025",
-    description:
-      "Statistical modeling and reproducible analysis for environmental research.",
+    date: "Mar 2025 – Oct 2025",
+    type: "Part-time",
+    location: "",
+    description: "Statistical modeling and reproducible analysis for environmental research.",
     href: "https://www.sjsu.edu/researchfoundation",
-    logo: "/462-4626870_san-jose-state-university-spartan-png-download-spartans-removebg-preview.png",
   },
   {
-    company: "SPARTAN RACING",
-    role: "Data & Software Engineer",
-    date: "2024 - 2025",
-    description:
-      "Telemetry, signal processing, and real-time data systems for Formula SAE.",
-    href: "#",
+    company: "UL Solutions",
+    logo: "/logos/ul-solutions.svg",
+    role: "Software and Data Intern",
+    date: "May 2025 – Aug 2025",
+    type: "Internship",
+    location: "Fremont, California",
+    description: "Data pipelines, validation, and automation for compliance workflows.",
+    href: "https://www.ul.com",
+  },
+  {
+    company: "Spartan Racing, SJSU Formula SAE",
     logo: "/sjsufsae_logo-removebg-preview.png",
-  },
-];
-
-const toolPreview = [
-  "Python",
-  "PyTorch",
-  "Hugging Face",
-  "W&B",
-  "TypeScript",
-  "Docker",
-  "Postgres",
-  "Linux",
-];
-
-const toolGroups = [
-  {
-    title: "ML",
-    items: [
-      { icon: SiPytorch, label: "PyTorch" },
-      { icon: SiHuggingface, label: "Hugging Face" },
-      { icon: SiWeightsandbiases, label: "Weights & Biases" },
-      { icon: SiScikitlearn, label: "scikit-learn" },
-      { icon: SiNumpy, label: "NumPy" },
-      { icon: SiOpencv, label: "OpenCV" },
-    ],
+    role: "Data and Software Engineer",
+    date: "May 2024 – Aug 2025",
+    type: "",
+    location: "San Jose, California · On-site",
+    description: "Telemetry, signal processing, and real-time data systems for Formula SAE.",
+    href: "",
   },
   {
-    title: "Software",
-    items: [
-      { icon: SiTypescript, label: "TypeScript" },
-      { icon: SiReact, label: "React" },
-      { icon: SiNextdotjs, label: "Next.js" },
-      { icon: SiFastapi, label: "FastAPI" },
-      { icon: SiPandas, label: "Pandas" },
-      { icon: SiGit, label: "Git" },
-    ],
-  },
-  {
-    title: "Systems",
-    items: [
-      { icon: SiDocker, label: "Docker" },
-      { icon: SiLinux, label: "Linux" },
-      { icon: SiPostgresql, label: "PostgreSQL" },
-      { icon: SiRedis, label: "Redis" },
-      { icon: SiAmazonwebservices, label: "AWS" },
-    ],
+    company: "SJSU King Library",
+    logo: schoolLogo,
+    role: "Interlibrary Loan Student Assistant",
+    date: "Apr 2023 – Feb 2024",
+    type: "Part-time",
+    location: "San Jose, California",
+    description: "",
+    href: "",
   },
 ];
 
@@ -156,401 +103,187 @@ const outsideWork = [
   { label: "Books", emoji: "📚" },
 ];
 
-const fadeUp = {
-  hidden: { opacity: 0, y: 18 },
-  show: (i = 0) => ({
-    opacity: 1,
-    y: 0,
-    transition: {
-      duration: 0.55,
-      delay: i * 0.08,
-      ease: [0.25, 0.46, 0.45, 0.94] as const,
-    },
-  }),
-};
+const fastVideoPosts = [
+  {
+    title: "FastH3 goes local",
+    href: "https://haoailab.com/blogs/fasth3-local/",
+    description: "Video and audio generation on DGX Spark and Apple Silicon.",
+  },
+  {
+    title: "FastMetal-QAD on Apple Silicon",
+    href: "https://haoailab.com/blogs/fastmetal/",
+    description: "Bringing video generation to the Mac with a native MLX runtime.",
+  },
+];
 
-const viewportOnce = { once: true, margin: "-60px" as const };
+const sectionIndex = [
+  { id: "experience", label: "Experience" },
+  { id: "education", label: "Education" },
+  { id: "writing", label: "Writing" },
+];
 
-function Section({
-  id,
-  label,
-  children,
-  className = "",
-}: {
-  id?: string;
-  label: string;
-  children: React.ReactNode;
-  className?: string;
-}) {
-  return (
-    <motion.section
-      id={id}
-      className={`border-t border-[#e8dfd0]/10 py-12 sm:py-14 ${className}`}
-      variants={fadeUp}
-      initial={false}
-      whileInView="show"
-      viewport={viewportOnce}
-    >
-      <div className="mb-7 flex items-center justify-between gap-4">
-        <h2 className="text-[11px] font-bold tracking-[0.28em] text-[#8c8377]">
-          {label}
-        </h2>
-      </div>
-      {children}
-    </motion.section>
-  );
-}
-
-function ExternalLink({
-  href,
-  children,
-  className = "",
-}: {
+function ExternalLink({ href, children, className = "" }: {
   href: string;
-  children: React.ReactNode;
+  children: ReactNode;
   className?: string;
 }) {
   return (
-    <a
-      href={href}
-      target={href === "#" ? undefined : "_blank"}
-      rel={href === "#" ? undefined : "noopener noreferrer"}
-      className={`inline-flex items-center gap-1.5 transition hover:text-[#f0b16b] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#d87924]/50 focus-visible:ring-offset-2 focus-visible:ring-offset-[#070706] ${className}`}
-    >
+    <a href={href} target={href.startsWith("mailto:") ? undefined : "_blank"} rel="noopener noreferrer" className={`inline-flex items-center gap-1.5 text-accent hover:text-foreground ${className}`}>
       {children}
-      {href !== "#" && <ArrowUpRight className="h-3.5 w-3.5 opacity-55" />}
+      <ArrowUpRight size={13} strokeWidth={1.5} className="shrink-0" aria-hidden="true" />
     </a>
   );
 }
 
-function ExperienceRow({
-  item,
-  idx,
-}: {
-  item: (typeof experience)[number];
-  idx: number;
-}) {
+function SocialLinks() {
   return (
-    <motion.article
-      className="grid gap-4 border-t border-[#e8dfd0]/10 py-5 first:border-t-0 sm:grid-cols-[44px_1fr_auto]"
-      variants={fadeUp}
-      custom={idx}
-    >
-      <div className="flex h-9 w-9 items-center justify-center border border-[#e8dfd0]/10 bg-[#10100e]/70">
-        <Image
-          src={item.logo}
-          alt=""
-          width={24}
-          height={24}
-          className="h-5 w-5 object-contain brightness-0 invert opacity-65"
-        />
-      </div>
-      <div>
-        <ExternalLink
-          href={item.href}
-          className="text-sm font-semibold tracking-[0.16em] text-[#f1eadf]"
-        >
-          {item.company}
-        </ExternalLink>
-        <p className="mt-1 text-sm text-[#8c8377]">{item.role}</p>
-        <p className="mt-3 max-w-2xl text-sm leading-7 text-[#c5b8a8]">
-          {item.description}
-        </p>
-      </div>
-      <p className="text-xs tracking-[0.18em] text-[#8c8377] sm:pt-1">
-        {item.date}
-      </p>
-    </motion.article>
+    <nav aria-label="Social and contact links" className="flex flex-wrap items-center gap-x-5 gap-y-1">
+      {socialLinks.map((link) => (
+        <a key={link.label} href={link.href} aria-label={link.label} target={link.href.startsWith("mailto:") ? undefined : "_blank"} rel="noopener noreferrer" className="group inline-flex min-h-11 items-center gap-2 text-[13px] text-foreground hover:text-accent">
+          <link.icon size={15} strokeWidth={1.5} aria-hidden="true" className={`social-icon ${link.color}`} />
+          <span className={link.label === "X" ? "sr-only" : "group-hover:underline"}>{link.label}</span>
+        </a>
+      ))}
+    </nav>
   );
 }
 
-function ToolsAccordion() {
-  const [open, setOpen] = React.useState(false);
-
+function SectionIndex() {
   return (
-    <div>
-      <div className="mb-5 flex flex-wrap gap-x-4 gap-y-2 text-sm text-[#c5b8a8]">
-        {toolPreview.map((tool) => (
-          <span key={tool}>{tool}</span>
+    <nav aria-label="Section index">
+      <ol className="space-y-0.5">
+        {sectionIndex.map((section, i) => (
+          <li key={section.id}>
+            <a href={`#${section.id}`} aria-label={`${i + 1}. ${section.label}`} className="group flex min-h-9 items-center gap-2.5 text-xs text-foreground/80 hover:text-accent">
+              <span className="font-mono text-[10px] text-accent">{i + 1}</span>
+              <span aria-hidden="true" className="text-foreground/40">—</span>
+              <span className="group-hover:underline">{section.label}</span>
+            </a>
+          </li>
         ))}
-      </div>
-      <button
-        type="button"
-        onClick={() => setOpen((value) => !value)}
-        className="inline-flex items-center gap-2 border border-[#e8dfd0]/10 bg-[#10100e]/70 px-3 py-2 text-xs tracking-[0.18em] text-[#8c8377] transition hover:border-[#d87924]/45 hover:text-[#f0b16b] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#d87924]/50 focus-visible:ring-offset-2 focus-visible:ring-offset-[#070706]"
-        aria-expanded={open}
-      >
-        FULL STACK
-        <ChevronDown
-          className={`h-3.5 w-3.5 transition ${open ? "rotate-180" : ""}`}
-        />
-      </button>
-      {open && (
-        <motion.div
-          className="mt-7 grid gap-8 sm:grid-cols-3"
-          initial={{ opacity: 0, y: -8 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.25 }}
-        >
-          {toolGroups.map((group) => (
-            <div key={group.title}>
-              <p className="mb-3 text-[10px] font-bold tracking-[0.25em] text-[#8c8377]">
-                {group.title}
-              </p>
-              <ul className="space-y-2">
-                {group.items.map((tool) => (
-                  <li
-                    key={tool.label}
-                    className="flex items-center gap-2 text-xs tracking-[0.12em] text-[#c5b8a8]"
-                  >
-                    <tool.icon className="h-3.5 w-3.5 text-[#d87924]/70" />
-                    {tool.label}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
-        </motion.div>
-      )}
-    </div>
+      </ol>
+    </nav>
+  );
+}
+
+function Section({ id, title, children }: { id: string; title: string; children: ReactNode }) {
+  return (
+    <section id={id} aria-labelledby={`${id}-heading`} className="grid gap-6 border-t border-border-subtle py-12 md:grid-cols-[145px_minmax(0,1fr)] md:gap-10 lg:py-14">
+      <h2 id={`${id}-heading`} className="text-base font-medium">{title}</h2>
+      <div className="min-w-0">{children}</div>
+    </section>
   );
 }
 
 export default function Home() {
-  const [nameScrambleKey, setNameScrambleKey] = React.useState(0);
-  const [showFooterSecret, setShowFooterSecret] = React.useState(false);
-
-  React.useEffect(() => {
-    console.log(
-      "Hey, if you're reading this tell me why: 1@aryank.xyz"
-    );
-  }, []);
-
   return (
-    <div className="relative min-h-screen overflow-hidden bg-[#070706] text-[#e8dfd0]">
-      <div className="riso-texture pointer-events-none fixed inset-0 z-20 opacity-[0.075]" />
-      <div className="pointer-events-none absolute inset-x-0 top-0 h-[620px]">
-        <Image
-          src="/studio-theme.png"
-          alt=""
-          fill
-          priority
-          sizes="100vw"
-          className="object-cover opacity-55 saturate-[0.92]"
-        />
-        <div className="absolute inset-0 bg-[#070706]/45" />
-        <div className="absolute inset-x-0 bottom-0 h-56 bg-[linear-gradient(to_bottom,rgba(7,7,6,0),#070706_78%)]" />
-        <div className="absolute inset-y-0 right-0 w-1/3 bg-[#070706]/30" />
-      </div>
-      <div className="lamp-spill pointer-events-none absolute inset-0 z-[1]" />
-
-      <motion.nav
-        className="relative z-10 mx-auto flex max-w-4xl items-center justify-end px-6 pt-8"
-        initial={false}
-        animate={{ opacity: 1 }}
-        transition={{ duration: 0.45 }}
-      >
-        <div className="flex items-center gap-5 text-[10px] tracking-[0.24em] text-[#8c8377]">
-          {[
-            { label: "EXPERIENCE", href: "#experience" },
-            { label: "WRITING", href: "#writing" },
-          ].map((link) => (
-            <a
-              key={link.label}
-              href={link.href}
-              className="transition hover:text-[#f0b16b] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#d87924]/50 focus-visible:ring-offset-2 focus-visible:ring-offset-[#070706]"
-            >
-              {link.label}
-            </a>
-          ))}
-        </div>
-      </motion.nav>
-
-      <main className="relative z-10 mx-auto max-w-4xl px-6 pb-20">
-        <motion.section
-          className="flex min-h-[620px] flex-col justify-end pb-20 pt-24"
-          initial={false}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, delay: 0.08 }}
-        >
-          <div
-            className="w-fit"
-            onMouseEnter={() => setNameScrambleKey((key) => key + 1)}
-          >
-            <TextScramble
-              key={nameScrambleKey}
-              as="h1"
-              className="mb-5 text-4xl font-bold tracking-tight text-[#f8efe3] sm:text-6xl"
-              duration={0.75}
-              speed={0.028}
-              characterSet="ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789/<>"
-            >
-              ARYAN KUMAR
-            </TextScramble>
+    <div className="min-h-screen">
+      <a href="#experience" className="fixed left-5 top-5 z-50 -translate-y-24 rounded bg-foreground px-5 py-3 text-background focus:translate-y-0">Skip to content</a>
+      <main id="main-content" className="mx-auto max-w-[1200px] px-6 py-8 sm:px-10 sm:py-12">
+        <section id="home" aria-label="Introduction" className="relative isolate grid min-h-[340px] items-center gap-6 px-5 py-16 sm:px-8 sm:py-20 md:grid-cols-[minmax(0,1fr)_144px] md:gap-8">
+          <HeroBackground />
+          <div className="relative z-10 flex flex-col items-start gap-5 min-[600px]:flex-row min-[600px]:items-center min-[600px]:gap-6">
+            {/* Replace this source to update the circular portrait. */}
+            <Image src="/IMG_7025.JPG" alt="Aryan Kumar" width={104} height={104} priority sizes="(min-width: 1024px) 104px, 88px" className="h-[88px] w-[88px] shrink-0 rounded-full object-cover object-[center_35%] outline outline-1 outline-black/10 lg:h-[104px] lg:w-[104px]" />
+            <div className="hero-text min-w-0 rounded-sm px-4 py-3 sm:px-5 sm:py-4">
+              <h1 className="flex flex-wrap items-baseline gap-x-3 gap-y-2 font-serif text-[clamp(2.25rem,4.3vw,3.9rem)] leading-[1.15] tracking-[-0.04em]">
+                <span>Aryan Kumar</span>{" "}
+                <span lang="hi" className="font-sans text-lg font-normal tracking-normal text-foreground">(आर्यन)</span>
+              </h1>
+              <div className="mt-4"><SocialLinks /></div>
+            </div>
           </div>
-          <p className="max-w-2xl text-lg leading-8 text-[#e8dfd0] sm:text-xl sm:leading-9">
-            ML engineer interested in deep learning systems, generative models,
-            and the software around them.
+          <div className="hero-text relative z-10 w-fit rounded-sm px-4 py-2 md:w-full"><SectionIndex /></div>
+        </section>
+
+        <div className="flex flex-col gap-2 py-6 text-sm sm:flex-row sm:items-baseline sm:gap-5">
+          <span className="shrink-0 text-xs text-muted">Lately</span>
+          <p className="min-w-0 leading-7">One of my math research papers is now on{" "}
+            <ExternalLink href="https://arxiv.org/abs/2609.32161" className="underline decoration-accent/40" >arXiv</ExternalLink>.
           </p>
-          <div className="mt-7 flex flex-wrap items-center gap-4">
-            {navLinks.map((link) => (
-              <a
-                key={link.label}
-                href={link.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={link.label}
-                title={link.label}
-                className="inline-flex items-center gap-2 text-xs tracking-[0.18em] text-[#e8dfd0]/60 transition hover:text-[#f0b16b] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#d87924]/50 focus-visible:ring-offset-2 focus-visible:ring-offset-[#070706]"
-              >
-                <link.icon className="h-4 w-4" />
-                {link.label === "RESUME" ? (
-                  link.label
-                ) : (
-                  <span className="sr-only">{link.label}</span>
+        </div>
+
+        <Section id="experience" title="Experience">
+          <div className="space-y-10">
+            {experience.map((item) => (
+              <article key={`${item.company}-${item.role}`} className="grid grid-cols-[40px_minmax(0,1fr)] gap-4 sm:grid-cols-[44px_minmax(0,1fr)] sm:gap-5">
+                <div className={`flex h-10 w-10 items-center justify-center rounded-sm sm:h-11 sm:w-11 ${item.company === "UC San Diego" ? "bg-[#182b49] p-1" : ""}`}>
+                  <Image src={item.logo} alt="" width={44} height={44} className="max-h-full w-full object-contain" />
+                </div>
+                <div className="min-w-0">
+                <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+                  <h3 className="text-[15px] font-medium">{item.role}</h3>
+                  <p className="shrink-0 text-xs text-muted">{item.date}</p>
+                </div>
+                <p className="mt-1 text-sm text-muted">
+                  {item.href ? <ExternalLink href={item.href}>{item.company}</ExternalLink> : item.company}
+                  {item.type && <span> · {item.type}</span>}
+                </p>
+                {item.location && <p className="mt-1 text-xs text-muted">{item.location}</p>}
+                {item.description && <p className="mt-3 max-w-[65ch] text-sm leading-7 text-muted">{item.description}</p>}
+                {item.company === "UC San Diego" && (
+                  <div className="mt-4 border-l border-accent/25 pl-4">
+                    <ul className="space-y-4">
+                      {fastVideoPosts.map((post) => (
+                        <li key={post.href}>
+                          <ExternalLink href={post.href} className="min-h-9 text-sm underline decoration-accent/30">{post.title}</ExternalLink>
+                          <p className="max-w-[65ch] text-xs leading-6 text-muted">{post.description}</p>
+                        </li>
+                      ))}
+                    </ul>
+                    <div className="mt-3 flex flex-wrap gap-x-5 gap-y-1">
+                      {prLinks.map((link) => <ExternalLink key={link.href} href={link.href} className="min-h-9 text-xs text-muted">{link.label}</ExternalLink>)}
+                    </div>
+                  </div>
                 )}
-              </a>
-            ))}
-            <span className="inline-flex items-center gap-2 text-xs tracking-[0.18em] text-[#e8dfd0]/55">
-              <MapPin className="h-4 w-4 text-[#d87924]/80" />
-              SF BAY AREA
-            </span>
-          </div>
-        </motion.section>
-
-        <Section id="work" label="RECENT WORK">
-          <div className="max-w-2xl border border-[#e8dfd0]/10 bg-[#10100e]/55 p-5 backdrop-blur-sm">
-            <p className="text-sm leading-8 text-[#c5b8a8]">
-              Recently I&apos;ve been really fascinated by video diffusion
-              models, and I&apos;ve been working with{" "}
-              <ExternalLink
-                href="https://haoailab.com"
-                className="text-[#f1eadf] underline decoration-[#d87924]/35 underline-offset-4"
-              >
-                HAO AI Lab
-              </ExternalLink>{" "}
-              at UC San Diego on{" "}
-              <ExternalLink
-                href="https://haoailab.com/FastVideo/"
-                className="text-[#f1eadf] underline decoration-[#d87924]/35 underline-offset-4"
-              >
-                FastVideo
-              </ExternalLink>
-              . Some of that work is public in{" "}
-              {prLinks.map((link, idx) => (
-                <React.Fragment key={link.href}>
-                  <ExternalLink
-                    href={link.href}
-                    className="text-[#f1eadf] underline decoration-[#d87924]/35 underline-offset-4"
-                  >
-                    {link.label}
-                  </ExternalLink>
-                  {idx < prLinks.length - 1 ? ", " : "."}
-                </React.Fragment>
-              ))}
-            </p>
-          </div>
-        </Section>
-
-        <Section id="experience" label="EXPERIENCE">
-          <div>
-            {experience.map((item, idx) => (
-              <ExperienceRow key={item.company} item={item} idx={idx} />
+                </div>
+              </article>
             ))}
           </div>
         </Section>
 
-        <Section label="EDUCATION">
-          <div className="border border-[#e8dfd0]/10 bg-[#10100e]/45 p-5">
-            <div className="flex flex-col justify-between gap-5 sm:flex-row sm:items-start">
-              <div className="flex gap-4">
-                <div className="flex h-10 w-10 shrink-0 items-center justify-center border border-[#e8dfd0]/10 bg-[#070706]/45">
-                  <Image
-                    src="/462-4626870_san-jose-state-university-spartan-png-download-spartans-removebg-preview.png"
-                    alt=""
-                    width={28}
-                    height={28}
-                    className="h-7 w-7 object-contain brightness-0 invert opacity-70"
-                  />
-                </div>
-                <div>
-                  <ExternalLink
-                    href="https://www.sjsu.edu"
-                    className="text-sm font-semibold tracking-[0.16em] text-[#f1eadf]"
-                  >
-                    SAN JOSE STATE UNIVERSITY
-                  </ExternalLink>
-                  <p className="mt-1 text-sm text-[#8c8377]">
-                    Bachelor&apos;s in Mathematics
-                  </p>
-                  <p className="mt-3 max-w-xl text-sm leading-7 text-[#c5b8a8]">
-                    Studying math with an eye toward machine learning, systems,
-                    and the parts of AI that reward patient fundamentals.
-                  </p>
-                </div>
-              </div>
-              <span className="text-xs tracking-[0.18em] text-[#8c8377]">
-                2022 - 2026
-              </span>
+        <Section id="education" title="Education">
+          <div className="grid grid-cols-[40px_minmax(0,1fr)] gap-4 sm:grid-cols-[44px_minmax(0,1fr)] sm:gap-5">
+            <Image src={schoolLogo} alt="" width={44} height={44} className="h-10 w-10 object-contain sm:h-11 sm:w-11" />
+            <div className="min-w-0">
+          <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+            <h3 className="text-[15px] font-medium"><ExternalLink href="https://www.sjsu.edu" className="text-foreground">San Jose State University</ExternalLink></h3>
+            <span className="text-xs text-muted">2022 – 2026</span>
+          </div>
+          <p className="mt-1 text-sm text-muted">Bachelor&apos;s in Mathematics</p>
+          <p className="mt-4 max-w-[65ch] text-sm leading-7 text-muted">Studying math with an eye toward machine learning, systems, and the parts of AI that reward patient fundamentals.</p>
             </div>
           </div>
         </Section>
 
-        <Section id="writing" label="WRITING">
-          <p className="text-sm leading-7 text-[#c5b8a8]">
-            A small place for things I am learning slowly.
-          </p>
+        <Section id="writing" title="Writing">
+          <p className="text-sm leading-7 text-muted">A small place for things I am learning slowly.</p>
         </Section>
 
-        <Section label="TOOLS">
-          <ToolsAccordion />
+        <Section id="outside" title="Away from the keyboard">
+          <ul className="flex flex-wrap gap-x-6 gap-y-3 text-sm text-muted">
+            {outsideWork.map((item) => <li key={item.label} className="hobby inline-flex items-center gap-2"><span aria-hidden="true" className="hobby-emoji">{item.emoji}</span>{item.label}</li>)}
+          </ul>
         </Section>
 
-        <Section label="WHEN I'M NOT CODING" className="pb-16">
-          <div className="flex flex-wrap gap-5 text-4xl sm:text-5xl">
-            {outsideWork.map((item) => (
-              <span
-                key={item.label}
-                title={item.label}
-                className="inline-block cursor-default drop-shadow-[0_10px_18px_rgba(0,0,0,0.32)]"
-              >
-                {item.emoji}
-              </span>
-            ))}
+        <footer id="contact" aria-label="Contact" className="mt-4">
+          <div className="relative isolate min-h-[460px] overflow-hidden bg-[#e8deca] px-6 pb-48 pt-8 sm:min-h-[380px] sm:px-8 sm:pb-44 sm:pt-10">
+            <Image src="/footer-engraving.png" alt="" fill quality={90} sizes="(max-width: 640px) 1700px, (max-width: 1200px) 1200px, 1120px" className="pointer-events-none -z-10 object-cover object-[32%_bottom]" />
+            <div className="grid gap-8 md:grid-cols-[minmax(0,1fr)_auto] md:gap-12">
+              <figure className="max-w-md">
+                <blockquote className="font-serif text-xl leading-relaxed text-foreground sm:text-2xl">
+                  &ldquo;Become the best in the world at what you do. Keep redefining what you do until this is true.&rdquo;
+                </blockquote>
+                <figcaption className="mt-4 text-xs text-foreground/75">— Naval Ravikant</figcaption>
+              </figure>
+              <div>
+                <p className="mb-1 text-xs text-foreground/75">Say hello</p>
+                <a href="mailto:1@aryank.xyz" className="inline-flex min-h-11 items-center gap-2 text-base hover:text-accent">1@aryank.xyz <ArrowUpRight size={14} strokeWidth={1.5} aria-hidden="true" /></a>
+              </div>
+            </div>
           </div>
-        </Section>
-
-        <motion.footer
-          className="border-t border-[#e8dfd0]/10 pt-8 text-center"
-          initial={false}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 0.8 }}
-        >
-          <button
-            type="button"
-            onClick={() => setShowFooterSecret((value) => !value)}
-            className="mx-auto mb-4 block max-w-2xl text-xs italic leading-relaxed text-[#8c8377] transition hover:text-[#c5b8a8] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#d87924]/50 focus-visible:ring-offset-2 focus-visible:ring-offset-[#070706]"
-          >
-            &ldquo;Become the best in the world at what you do. Keep redefining
-            what you do until this is true.&rdquo;
-            <span className="ml-1 not-italic text-[#8c8377]/70">
-              — Naval Ravikant
-            </span>
-          </button>
-          {showFooterSecret && (
-            <motion.p
-              className="mb-5 text-[10px] tracking-[0.2em] text-[#d87924]/80"
-              initial={{ opacity: 0, y: 4 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.25 }}
-            >
-              STILL REDEFINING
-            </motion.p>
-          )}
-          <p className="text-xs tracking-[0.18em] text-[#8c8377]">
-            &copy;{new Date().getFullYear()}. ALL RIGHTS RESERVED.
-          </p>
-        </motion.footer>
+          <p className="mt-5 text-xs text-muted">&copy; {new Date().getFullYear()} Aryan Kumar · SF Bay Area</p>
+        </footer>
       </main>
     </div>
   );
