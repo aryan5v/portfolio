@@ -1,12 +1,12 @@
 @import "tailwindcss";
 
 :root {
-  color-scheme: dark;
-  --background: #0a0a0a;
-  --foreground: #d4d4d4;
-  --muted: #737373;
-  --accent: #e5e5e5;
-  --border: rgba(255, 255, 255, 0.08);
+  color-scheme: light;
+  --background: #f7f6f2;
+  --foreground: #282d25;
+  --muted: #666b60;
+  --accent: #4f5b3d;
+  --border: #dddfd5;
 }
 
 @theme inline {
@@ -15,131 +15,48 @@
   --color-muted: var(--muted);
   --color-accent: var(--accent);
   --color-border-subtle: var(--border);
-  --font-sans: var(--font-geist-sans);
+  --font-sans: var(--font-general-sans);
   --font-mono: var(--font-geist-mono);
-
-  --animate-background-gradient: background-gradient
-    var(--background-gradient-speed, 15s) cubic-bezier(0.445, 0.05, 0.55, 0.95)
-    infinite;
-}
-
-@keyframes background-gradient {
-  0%,
-  100% {
-    transform: translate(0, 0);
-    animation-delay: var(--background-gradient-delay, 0s);
-  }
-  20% {
-    transform: translate(
-      calc(100% * var(--tx-1, 1)),
-      calc(100% * var(--ty-1, 1))
-    );
-  }
-  40% {
-    transform: translate(
-      calc(100% * var(--tx-2, -1)),
-      calc(100% * var(--ty-2, 1))
-    );
-  }
-  60% {
-    transform: translate(
-      calc(100% * var(--tx-3, 1)),
-      calc(100% * var(--ty-3, -1))
-    );
-  }
-  80% {
-    transform: translate(
-      calc(100% * var(--tx-4, -1)),
-      calc(100% * var(--ty-4, -1))
-    );
-  }
-}
-
-html {
-  scroll-behavior: smooth;
+  --font-serif: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: var(--font-mono), ui-monospace, "Cascadia Code", "Fira Code",
-    monospace;
-  font-size: 14px;
-  line-height: 1.7;
+  font-family: var(--font-general-sans), Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.65;
 }
 
-.riso-texture {
-  background-image:
-    radial-gradient(circle at 1px 1px, rgba(232, 223, 208, 0.18) 1px, transparent 0),
-    radial-gradient(circle at 2px 3px, rgba(216, 121, 36, 0.12) 0.8px, transparent 0),
-    linear-gradient(115deg, rgba(31, 143, 189, 0.08), transparent 34%, rgba(216, 121, 36, 0.06) 72%, transparent);
-  background-position:
-    0 0,
-    7px 11px,
-    0 0;
-  background-size:
-    7px 7px,
-    13px 13px,
-    100% 100%;
-  filter: contrast(1.08);
-  mix-blend-mode: soft-light;
+::selection { background: #dde3cd; color: #282d25; }
+:focus-visible { outline: 2px solid #4f5b3d; outline-offset: 5px; }
+section[id], footer[id] { scroll-margin-top: 2rem; }
+a { text-decoration-skip-ink: auto; text-underline-offset: 4px; }
+summary::-webkit-details-marker { display: none; }
+
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+  a, button, summary {
+    transition: color 150ms ease-out, background-color 150ms ease-out;
+  }
+
+  .social-icon {
+    transition: transform 180ms ease-out;
+  }
+
+  a:hover .social-icon {
+    transform: translateY(-1px);
+  }
 }
 
-.lamp-spill {
-  background: radial-gradient(
-    circle at min(79vw, calc(50% + 520px)) 265px,
-    rgba(255, 205, 118, 0.24) 0,
-    rgba(232, 139, 48, 0.13) 38px,
-    rgba(232, 139, 48, 0.04) 105px,
-    transparent 175px
-  );
-  mix-blend-mode: screen;
-  opacity: 0.66;
+/* Keep the engraving visible around the text rather than washing out the hero. */
+.hero-text {
+  background: rgb(247 246 242 / 94%);
+  box-shadow: 0 1px 0 rgb(40 45 37 / 5%);
+  backdrop-filter: blur(2px);
 }
 
-.lamp-spill::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background:
-    linear-gradient(
-      168deg,
-      rgba(255, 207, 127, 0.13) 0%,
-      rgba(226, 127, 42, 0.065) 38%,
-      rgba(226, 127, 42, 0.025) 74%,
-      transparent 100%
-    ),
-    repeating-linear-gradient(
-      168deg,
-      rgba(255, 224, 154, 0.055) 0 1px,
-      transparent 1px 34px
-    );
-  clip-path: polygon(75% 13%, 82% 17%, 74% 100%, 38% 100%);
-  filter: blur(15px);
-  mix-blend-mode: screen;
-  opacity: 0.26;
-}
-
-.lamp-spill::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background:
-    radial-gradient(circle at 77% 28%, rgba(255, 245, 195, 0.82) 0 1px, rgba(255, 203, 104, 0.14) 2px, transparent 5px),
-    radial-gradient(circle at 73% 43%, rgba(255, 232, 165, 0.72) 0 1px, rgba(255, 188, 83, 0.12) 2px, transparent 4px),
-    radial-gradient(circle at 69% 56%, rgba(255, 245, 205, 0.68) 0 1px, rgba(255, 203, 104, 0.11) 2px, transparent 5px),
-    radial-gradient(circle at 66% 71%, rgba(255, 238, 180, 0.7) 0 1px, rgba(255, 184, 80, 0.12) 2px, transparent 5px),
-    radial-gradient(circle at 58% 82%, rgba(255, 224, 150, 0.56) 0 1px, rgba(255, 181, 74, 0.1) 2px, transparent 5px);
-  clip-path: polygon(75% 13%, 82% 17%, 74% 100%, 38% 100%);
-  mix-blend-mode: screen;
-  opacity: 0.6;
-}
-
-::selection {
-  background: rgba(255, 255, 255, 0.12);
-}
-
-/* Utility for section dividers */
-.section-divider {
-  border-top: 1px solid rgba(255, 255, 255, 0.06);
+@media (prefers-reduced-motion: no-preference) {
+  .hobby-emoji { transition: transform 180ms ease-out; }
+  .hobby:hover .hobby-emoji { transform: rotate(-8deg) translateY(-2px); }
 }

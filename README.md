@@ -1,36 +1,32 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Aryan Kumar's portfolio
 
-## Getting Started
+A light, researcher-focused portfolio built with Next.js, React, and Tailwind CSS.
 
-First, run the development server:
+## Local preview
 
-```bash
+```sh
+npm ci
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open http://localhost:3000. For a production preview, run `npm run build` followed by `npm start`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Updating the page
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- Content, experience, recent-work links, social links, and the numbered side index: `src/app/page.tsx`.
+- Portrait: replace `public/IMG_7025.JPG`, or change the hero image source in `src/app/page.tsx`.
+- Recent-update note: edit the arXiv link just below the hero section in `src/app/page.tsx`.
+- Hero background: `public/ascii-art-21st.mp4`, with `public/ascii-hero-poster.jpg` as its still-image fallback.
+- Footer engraving: `public/footer-engraving.png`.
+- Colors and typography: `src/app/globals.css` and `src/app/layout.tsx`.
+- General Sans variable webfonts and the supplied license: `public/fonts/`.
 
-## Learn More
+The hero video has a pause control, respects reduced-motion preferences, and pauses when the hero is offscreen or the tab is hidden. The remaining content uses native links without entrance or text-scramble animations. General Sans is bundled locally. The footer uses the supplied engraving behind the quote and email address. FastVideo posts and contributions live under the HAO AI Lab experience entry.
 
-To learn more about Next.js, take a look at the following resources:
+## Checks
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```sh
+npm run lint
+npx tsc --noEmit
+npm run build
+```

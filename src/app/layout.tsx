@@ -1,10 +1,15 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Geist_Mono } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
+const generalSans = localFont({
+  src: [
+    { path: "../../public/fonts/GeneralSans-Variable.woff2", weight: "200 700", style: "normal" },
+    { path: "../../public/fonts/GeneralSans-VariableItalic.woff2", weight: "200 700", style: "italic" },
+  ],
+  variable: "--font-general-sans",
+  display: "swap",
 });
 
 const geistMono = Geist_Mono({
@@ -56,7 +61,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="dark">
+    <html lang="en">
       <head>
         <link
           rel="alternate"
@@ -78,7 +83,7 @@ export default function RootLayout({
         />
       </head>
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
+        className={`${generalSans.variable} ${geistMono.variable} antialiased`}
       >
         {children}
       </body>
