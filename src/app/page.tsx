@@ -12,12 +12,6 @@ const socialLinks = [
   { label: "Resume", href: "/resume_aryan.pdf", icon: FileText, color: "text-[#607345]" },
 ];
 
-const prLinks = [
-  { label: "FastVideo #1244", href: "https://github.com/hao-ai-lab/FastVideo/pull/1244" },
-  { label: "FastVideo #1307", href: "https://github.com/hao-ai-lab/FastVideo/pull/1307" },
-  { label: "FastVideo #1363", href: "https://github.com/hao-ai-lab/FastVideo/pull/1363" },
-];
-
 const schoolLogo = "/462-4626870_san-jose-state-university-spartan-png-download-spartans-removebg-preview.png";
 
 const experience = [
@@ -34,7 +28,7 @@ const experience = [
   {
     company: "UC San Diego",
     logo: "/logos/ucsd.png",
-    role: "Research Intern - HAO AI Lab",
+    role: "Research Intern - Hao AI Lab",
     date: "Mar 2026 – Present",
     type: "",
     location: "Remote",
@@ -81,16 +75,7 @@ const experience = [
     description: "Telemetry, signal processing, and real-time data systems for Formula SAE.",
     href: "",
   },
-  {
-    company: "SJSU King Library",
-    logo: schoolLogo,
-    role: "Interlibrary Loan Student Assistant",
-    date: "Apr 2023 – Feb 2024",
-    type: "Part-time",
-    location: "San Jose, California",
-    description: "",
-    href: "",
-  },
+
 ];
 
 const outsideWork = [
@@ -116,10 +101,13 @@ const fastVideoPosts = [
   },
 ];
 
+// Enable this when the first writing pieces are ready.
+const showWriting = false;
+
 const sectionIndex = [
   { id: "experience", label: "Experience" },
   { id: "education", label: "Education" },
-  { id: "writing", label: "Writing" },
+  ...(showWriting ? [{ id: "writing", label: "Writing" }] : []),
 ];
 
 function ExternalLink({ href, children, className = "" }: {
@@ -137,11 +125,10 @@ function ExternalLink({ href, children, className = "" }: {
 
 function SocialLinks() {
   return (
-    <nav aria-label="Social and contact links" className="flex flex-wrap items-center gap-x-5 gap-y-1">
+    <nav aria-label="Social and contact links" className="flex flex-wrap items-center gap-2 sm:gap-3">
       {socialLinks.map((link) => (
-        <a key={link.label} href={link.href} aria-label={link.label} target={link.href.startsWith("mailto:") ? undefined : "_blank"} rel="noopener noreferrer" className="group inline-flex min-h-11 items-center gap-2 text-[13px] text-foreground hover:text-accent">
-          <link.icon size={15} strokeWidth={1.5} aria-hidden="true" className={`social-icon ${link.color}`} />
-          <span className={link.label === "X" ? "sr-only" : "group-hover:underline"}>{link.label}</span>
+        <a key={link.label} href={link.href} aria-label={link.label} title={link.label} target={link.href.startsWith("mailto:") ? undefined : "_blank"} rel="noopener noreferrer" className="group inline-flex h-11 w-11 items-center justify-center rounded-sm hover:bg-accent/5">
+          <link.icon size={23} strokeWidth={1.5} aria-hidden="true" className={`social-icon ${link.color}`} />
         </a>
       ))}
     </nav>
@@ -197,9 +184,9 @@ export default function Home() {
         </section>
 
         <div className="flex flex-col gap-2 py-6 text-sm sm:flex-row sm:items-baseline sm:gap-5">
-          <span className="shrink-0 text-xs text-muted">Lately</span>
-          <p className="min-w-0 leading-7">One of my math research papers is now on{" "}
-            <ExternalLink href="https://arxiv.org/abs/2609.32161" className="underline decoration-accent/40" >arXiv</ExternalLink>.
+          <span className="shrink-0 text-xs text-muted">New</span>
+          <p className="min-w-0 leading-7">Read my{" "}
+            <ExternalLink href="https://arxiv.org/abs/2609.32161" className="underline decoration-accent/40">latest research preprint</ExternalLink>{" "}on arXiv.
           </p>
         </div>
 
@@ -231,9 +218,6 @@ export default function Home() {
                         </li>
                       ))}
                     </ul>
-                    <div className="mt-3 flex flex-wrap gap-x-5 gap-y-1">
-                      {prLinks.map((link) => <ExternalLink key={link.href} href={link.href} className="min-h-9 text-xs text-muted">{link.label}</ExternalLink>)}
-                    </div>
                   </div>
                 )}
                 </div>
@@ -256,13 +240,19 @@ export default function Home() {
           </div>
         </Section>
 
-        <Section id="writing" title="Writing">
-          <p className="text-sm leading-7 text-muted">A small place for things I am learning slowly.</p>
-        </Section>
+        {showWriting && (
+          <Section id="writing" title="Writing">
+            <p className="text-sm leading-7 text-muted">A small place for things I am learning slowly.</p>
+          </Section>
+        )}
 
         <Section id="outside" title="Away from the keyboard">
-          <ul className="flex flex-wrap gap-x-6 gap-y-3 text-sm text-muted">
-            {outsideWork.map((item) => <li key={item.label} className="hobby inline-flex items-center gap-2"><span aria-hidden="true" className="hobby-emoji">{item.emoji}</span>{item.label}</li>)}
+          <ul className="flex flex-wrap items-center gap-3 sm:gap-5">
+            {outsideWork.map((item) => (
+              <li key={item.label} className="hobby flex h-11 w-11 items-center justify-center" title={item.label}>
+                <span role="img" aria-label={item.label} className="hobby-emoji text-[28px] leading-none">{item.emoji}</span>
+              </li>
+            ))}
           </ul>
         </Section>
 

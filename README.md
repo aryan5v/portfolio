@@ -21,7 +21,7 @@ Open http://localhost:3000. For a production preview, run `npm run build` follow
 - Colors and typography: `src/app/globals.css` and `src/app/layout.tsx`.
 - General Sans variable webfonts and the supplied license: `public/fonts/`.
 
-The hero video has a pause control, respects reduced-motion preferences, and pauses when the hero is offscreen or the tab is hidden. The remaining content uses native links without entrance or text-scramble animations. General Sans is bundled locally. The footer uses the supplied engraving behind the quote and email address. FastVideo posts and contributions live under the HAO AI Lab experience entry.
+The hero video has a pause control, respects reduced-motion preferences, and pauses when the hero is offscreen or the tab is hidden. The remaining content uses native links without entrance or text-scramble animations. General Sans is bundled locally. The footer uses the supplied engraving behind the quote and email address. FastVideo posts live under the Hao AI Lab experience entry.
 
 ## Checks
 
@@ -30,3 +30,5 @@ npm run lint
 npx tsc --noEmit
 npm run build
 ```
+
+Writing is temporarily hidden. Set `showWriting` to `true` in `src/app/page.tsx` when pieces are ready; this restores both the section and its index link.
