@@ -2,11 +2,11 @@
 
 ## FastVideo
 
-FastVideo is a project from HAO AI Lab focused on accelerated video generation, inference, training, distillation, and related tooling.
+FastVideo is a project from Hao AI Lab focused on accelerated video generation, inference, training, distillation, and related tooling.
 
 Project links:
 - FastVideo docs: https://haoailab.com/FastVideo/
-- HAO AI Lab: https://haoailab.com
+- Hao AI Lab: https://haoailab.com
 - GitHub: https://github.com/hao-ai-lab/FastVideo
 
 Related blog posts:

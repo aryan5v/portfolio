@@ -17,10 +17,10 @@ Aryan works on production AI systems at Boardwalktech. His work sits between sof
 
 ## Research
 
-Aryan has recently been interested in video diffusion models and is working with HAO AI Lab at UC San Diego on FastVideo.
+Aryan has recently been interested in video diffusion models and is working with Hao AI Lab at UC San Diego on FastVideo.
 
 Relevant links:
-- HAO AI Lab: https://haoailab.com
+- Hao AI Lab: https://haoailab.com
 - FastVideo: https://haoailab.com/FastVideo/
 - FastVideo GitHub: https://github.com/hao-ai-lab/FastVideo
 
@@ -35,12 +35,11 @@ FastVideo blog posts:
 ## Experience
 
 - Boardwalktech — Member of Technical Staff, Internship, Aug 2025–present. Palo Alto, California, Hybrid. Full Stack - ML - A bit of TPM.
-- UC San Diego — Research Intern - HAO AI Lab, Mar 2026–present. Remote. FastVideo.
+- UC San Diego — Research Intern - Hao AI Lab, Mar 2026–present. Remote. FastVideo.
 - San José State University — Data Analyst Intern, Internship, Feb 2025–May 2026. San Jose, California.
 - San José State University Research Foundation — Research Assistant, Part-time, Mar 2025–Oct 2025.
 - UL Solutions — Software and Data Intern, Internship, May 2025–Aug 2025. Fremont, California.
 - Spartan Racing, SJSU Formula SAE — Data and Software Engineer, May 2024–Aug 2025. San Jose, California, On-site.
-- SJSU King Library — Interlibrary Loan Student Assistant, Part-time, Apr 2023–Feb 2024. San Jose, California.
 
 ## Education
 
