@@ -29,6 +29,7 @@ A recent mathematics paper by Aryan Kumar is on arXiv:
 - https://arxiv.org/abs/2609.32161
 
 FastVideo blog posts:
+- FastH3 on consumer hardware: https://haoailab.com/blogs/fasth3-rtx/
 - FastH3 goes local: https://haoailab.com/blogs/fasth3-local/
 - FastMetal-QAD on Apple Silicon: https://haoailab.com/blogs/fastmetal/
 

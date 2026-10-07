@@ -10,6 +10,7 @@ Project links:
 - GitHub: https://github.com/hao-ai-lab/FastVideo
 
 Related blog posts:
+- FastH3 on consumer hardware: https://haoailab.com/blogs/fasth3-rtx/
 - FastH3 goes local: https://haoailab.com/blogs/fasth3-local/
 - FastMetal-QAD on Apple Silicon: https://haoailab.com/blogs/fastmetal/
 
