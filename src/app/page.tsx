@@ -90,6 +90,11 @@ const outsideWork = [
 
 const fastVideoPosts = [
   {
+    title: "FastH3 on consumer hardware",
+    href: "https://haoailab.com/blogs/fasth3-rtx/",
+    description: "Video and audio generation on RTX GPUs, DGX Spark, and Macs, plus FastH3 Trim.",
+  },
+  {
     title: "FastH3 goes local",
     href: "https://haoailab.com/blogs/fasth3-local/",
     description: "Video and audio generation on DGX Spark and Apple Silicon.",
