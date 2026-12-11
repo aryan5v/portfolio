@@ -1,6 +1,6 @@
 # Aryan Kumar's portfolio
 
-An interactive lakeside studio and research portfolio built with Next.js, React, and Tailwind CSS.
+An interactive studio and research portfolio built with Next.js, React, and Tailwind CSS.
 
 ## Local preview
 
@@ -13,16 +13,15 @@ Open http://localhost:3000. For a production preview, run `npm run build` and se
 
 ## Updating the page
 
-- Content, experience, recent-work links, social links, and the studio navigation: `src/app/page.tsx`.
+- Content, experience, recent-work links, social links, and education: `src/app/page.tsx`.
 - Portrait: replace `public/IMG_7025.JPG`, or change the studio identity image source in `src/app/page.tsx`.
-- Recent-update note: edit the arXiv link just below the hero section in `src/app/page.tsx`.
-- Studio artwork and viewer: `public/studio-room.webp`, `src/components/studio-scene.tsx`, and `src/components/studio-panorama.js`.
-- Writing and article credits: `src/lib/lab-posts.ts`.
-- Footer engraving: `public/footer-engraving.png`.
+- Recent-update note: edit the arXiv link in Experience in `src/app/page.tsx`.
+- Studio artwork and viewer: `public/studio-room.webp`, `public/studio-portrait.webp`, and `src/components/studio-scene.tsx`.
+- The blog index lives in `src/app/blogs/page.tsx`. It shares articles and credits with the terminal via `src/lib/lab-posts.ts`.
 - Colors and typography: `src/app/globals.css` and `src/app/layout.tsx`.
 - General Sans variable webfonts and the supplied license: `public/fonts/`.
 
-Drag, swipe, or use the left and right arrow keys to look around. The wall bubbles open portfolio sections. Select the monitor to zoom in and use the terminal. It respects reduced-motion preferences and pauses drawing when offscreen. The wall bubbles remain available if WebGL is unavailable.
+The wall is a fixed composition. Each object opens its corresponding portfolio section. The frame displays `public/pic-frame.jpeg`. The monitor zooms in for terminal commands. Its play button runs the scenes in `src/components/monitor-film.tsx`. The screen and object coordinates in the stylesheet are percentages of the desktop or portrait artwork.
 
 ## Checks
 
