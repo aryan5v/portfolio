@@ -16,7 +16,7 @@ Open http://localhost:3000. For a production preview, run `npm run build` and se
 - Content, experience, recent-work links, social links, and education: `src/app/page.tsx`.
 - Portrait: replace `public/IMG_7025.JPG`, or change the studio identity image source in `src/app/page.tsx`.
 - Recent-update note: edit the arXiv link in Experience in `src/app/page.tsx`.
-- Studio artwork and viewer: `public/studio-room.webp`, `public/studio-portrait.webp`, and `src/components/studio-scene.tsx`.
+- Studio artwork and viewer: `public/studio-oak.webp`, `public/studio-oak-portrait.webp`, and `src/components/studio-scene.tsx`.
 - The blog index lives in `src/app/blogs/page.tsx`. It shares articles and credits with the terminal via `src/lib/lab-posts.ts`.
 - Colors and typography: `src/app/globals.css` and `src/app/layout.tsx`.
 - General Sans variable webfonts and the supplied license: `public/fonts/`.
