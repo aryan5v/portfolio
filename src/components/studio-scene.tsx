@@ -1,9 +1,12 @@
 "use client";
 
 import { type FormEvent, type ReactNode, useEffect, useRef, useState } from "react";
+import dynamic from "next/dynamic";
 import { flushSync } from "react-dom";
 import { Mail, Pause, Play, SkipForward, SquareTerminal, X } from "lucide-react";
 import { films, MonitorFilm } from "./monitor-film";
+
+const StudioDepth = dynamic(() => import("./studio-depth"), { ssr: false });
 
 const objects = [
   { id: "socials", label: "Socials", item: "camera", color: "peach" },
@@ -170,6 +173,7 @@ export function StudioScene({ sections }: { sections: Sections }) {
             onClick={() => artwork.current?.showModal()}
           ><ObjectGlow item="frame" /></button>
         </nav>
+        <StudioDepth />
         <div className="screen">
           {!zoomed && film === null && <ObjectGlow item="frame" />}
           {film !== null && <MonitorFilm index={film} paused={paused} />}

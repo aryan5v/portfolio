@@ -21,7 +21,7 @@ Open http://localhost:3000. For a production preview, run `npm run build` and se
 - Colors and typography: `src/app/globals.css` and `src/app/layout.tsx`.
 - General Sans variable webfonts and the supplied license: `public/fonts/`.
 
-The wall is a fixed composition. Each object opens its corresponding portfolio section. The frame displays `public/pic-frame.jpeg`. The monitor zooms in for terminal commands. Its play button runs the scenes in `src/components/monitor-film.tsx`. The screen and object coordinates in the stylesheet are percentages of the desktop or portrait artwork.
+The wall is a fixed composition. Three.js adds shelf geometry, frame glass, and camera reflections in `src/components/studio-depth.tsx` when WebGL 2 is available. Each object opens its corresponding portfolio section. The frame displays `public/pic-frame.jpeg`. The monitor zooms in for terminal commands. Its play button runs the scenes in `src/components/monitor-film.tsx`. The screen and object coordinates in the stylesheet are percentages of the desktop or portrait artwork.
 
 ## Checks
 

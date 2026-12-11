@@ -170,6 +170,21 @@ summary::-webkit-details-marker { display: none; }
 }
 .studio[data-zoomed="true"] .objects { opacity: 0; pointer-events: none; }
 .objects { position: absolute; inset: 0; }
+.studio-depth {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.studio[data-zoomed="true"] .studio-depth { display: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .studio-depth { animation: depth-light var(--cycle) ease-in-out infinite; }
+}
+@keyframes depth-light {
+  0%, 33%, 90%, 100% { opacity: 1; }
+  51%, 72% { opacity: .55; }
+}
 .object, .artwork {
   position: absolute;
   display: block;
@@ -458,13 +473,13 @@ summary::-webkit-details-marker { display: none; }
   .studio-name, .contact-link, .film-controls { transition: opacity .2s; }
   .room { transition: width .65s cubic-bezier(.2,.7,.18,1), height .65s cubic-bezier(.2,.7,.18,1), transform .65s cubic-bezier(.2,.7,.18,1); }
   .objects { transition: opacity .16s ease; }
-  .object-glow path { animation: edge-glint 6s linear infinite; }
+  .object-glow path { animation: edge-glint 15s linear infinite; }
   .books, .campus { --glint-delay: -3.7s; }
   .mac, .camera { --glint-delay: -1.3s; }
   .papers, .car { --glint-delay: -4.6s; }
   .object .object-glow path { animation-delay: var(--glint-delay); }
-  .artwork .object-glow path { animation-duration: 10s; animation-delay: -4s; }
-  .screen .object-glow path { animation-duration: 9s; }
+  .artwork .object-glow path { animation-duration: 23s; animation-delay: -4s; }
+  .screen .object-glow path { animation-duration: 21s; }
   .object-label { transition: transform .2s, background-color .2s, opacity .18s; }
   .screen-command i { animation: cursor-blink 1.1s steps(1) infinite; }
   .wall-panel[open], .print-view[open] { animation: appear .22s ease-out; }
