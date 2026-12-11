@@ -22,7 +22,7 @@ Open http://localhost:3000. For a production preview, run `npm run build` and se
 - Colors and typography: `src/app/globals.css` and `src/app/layout.tsx`.
 - General Sans variable webfonts and the supplied license: `public/fonts/`.
 
-The panorama supports dragging, touch, and arrow keys. It respects reduced-motion preferences and pauses drawing when offscreen. The portfolio sections use native links and remain available if WebGL is unavailable.
+Drag, swipe, or use the left and right arrow keys to look around. The wall bubbles open portfolio sections. Select the monitor to zoom in and use the terminal. It respects reduced-motion preferences and pauses drawing when offscreen. The wall bubbles remain available if WebGL is unavailable.
 
 ## Checks
 

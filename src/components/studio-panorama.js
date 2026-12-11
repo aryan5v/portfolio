@@ -4,37 +4,72 @@ float ripple(vec2 uv, float time) {
   float wind = sin(uv.x * 84.0 - time * 0.6);
   return wave * wind * 0.0006;
 }`;
-export function mountPanorama({ canvas, monitorButton, turn, motion, signal }) {
+export function mountPanorama({ canvas, monitorButton, turn, motion, wall, terminal, signal }) {
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
   const PI = Math.PI;
   const monitor = {left:797/1774, top:456/887, right:975/1774, bottom:519/887};
   const lakeMask = {inner:.303, outer:.313, top:.566, bottom:.668};
   const gl = canvas.getContext("webgl",{alpha:false,antialias:false});
   const deskPitch = -.21;
-  let yaw=0, pitch=deskPitch, target=null, pointer=null;
-  const fov = () => Math.tan((canvas.clientWidth < canvas.clientHeight ? 108 : 84)*PI/360);
-  function aim(angle) {
-    const delta = Math.atan2(Math.sin(angle-yaw), Math.cos(angle-yaw));
-    target = {yaw:yaw+delta,pitch:angle === 0 ? deskPitch : 0};
-    if(reduced.matches || motion.getAttribute("aria-pressed") === "true"){yaw=target.yaw;pitch=target.pitch;target=null;}
+  let yaw = 0;
+  let pitch = deskPitch;
+  let zoom = 1;
+  let zooming = false;
+  let target = null;
+  let pointer = null;
+  const wallItems = Array.from(wall.querySelectorAll("[data-u]"), (element) => ({
+    element,
+    u: Number(element.dataset.u),
+    v: Number(element.dataset.v),
+  }));
+  const roomLens = () => Math.tan((canvas.clientWidth < canvas.clientHeight ? 108 : 84) * PI / 360);
+  const fov = () => roomLens() * zoom;
+
+  function monitorZoom() {
+    const { clientWidth, clientHeight } = canvas;
+    const width = Math.min(clientWidth * .90, clientHeight * 1.65, 900);
+    return (monitor.right - monitor.left) * clientHeight / (2 * deskScale * width * roomLens());
   }
-  turn.onclick = () => aim(Math.cos(yaw) >= 0 ? PI : 0);
-  canvas.addEventListener("studio:turn", (event) => {
-    aim(event.detail === "outside" ? PI : 0);
-  }, { signal });
-  canvas.onpointerdown=e=>{target=null;pointer={id:e.pointerId,x:e.clientX,y:e.clientY};canvas.setPointerCapture(e.pointerId);};
-  canvas.onpointermove=e=>{
-    if(pointer?.id!==e.pointerId)return;
-    const scale=2*fov()/canvas.clientHeight;
-    yaw-=(e.clientX-pointer.x)*scale;pitch=Math.max(-1.15,Math.min(1.15,pitch+(e.clientY-pointer.y)*scale));
-    pointer.x=e.clientX;pointer.y=e.clientY;
+
+  function aim(direction) {
+    zooming = direction === "monitor";
+    const heading = direction === "outside" ? PI : 0;
+    const delta = Math.atan2(Math.sin(heading - yaw), Math.cos(heading - yaw));
+    const screenCenter = (monitor.top + monitor.bottom) / 2;
+    target = {
+      yaw: yaw + delta,
+      pitch: zooming ? angleAt(.5, screenCenter)[1] : deskPitch,
+      zoom: zooming ? monitorZoom() : 1,
+    };
+    if (reduced.matches || motion.getAttribute("aria-pressed") === "true") {
+      ({ yaw, pitch, zoom } = target);
+      target = null;
+    }
+  }
+
+  turn.onclick = () => aim(Math.cos(yaw) >= 0 ? "outside" : "desk");
+  canvas.addEventListener("studio:turn", (event) => aim(event.detail), { signal });
+  canvas.onpointerdown = (event) => {
+    if (zooming || !event.isPrimary) return;
+    target = null;
+    zoom = 1;
+    pitch = deskPitch;
+    pointer = { id: event.pointerId, x: event.clientX };
+    canvas.setPointerCapture(event.pointerId);
   };
-  canvas.onlostpointercapture=()=>{pointer=null;};
-  canvas.onkeydown=e=>{
-    if(!["ArrowLeft","ArrowRight","ArrowUp","ArrowDown"].includes(e.key))return;
-    e.preventDefault();target=null;
-    yaw+=(e.key==="ArrowRight"?1:e.key==="ArrowLeft"?-1:0)*.12;
-    pitch=Math.max(-1.15,Math.min(1.15,pitch+(e.key==="ArrowUp"?1:e.key==="ArrowDown"?-1:0)*.10));
+  canvas.onpointermove = (event) => {
+    if (pointer?.id !== event.pointerId) return;
+    yaw -= (event.clientX - pointer.x) * 2 * fov() / canvas.clientHeight;
+    pointer.x = event.clientX;
+  };
+  canvas.onlostpointercapture = () => { pointer = null; };
+  canvas.onkeydown = (event) => {
+    if (zooming || !["ArrowLeft", "ArrowRight"].includes(event.key)) return;
+    event.preventDefault();
+    target = null;
+    zoom = 1;
+    pitch = deskPitch;
+    yaw += event.key === "ArrowRight" ? .12 : -.12;
   };
   // The desk is front-facing in the artwork. Project this part on a plane
   // so monitor edges stay straight as the visitor pans across the desk.
@@ -51,11 +86,36 @@ export function mountPanorama({ canvas, monitorButton, turn, motion, signal }) {
     const s=canvas.clientHeight/(2*fov()*z);
     return [canvas.clientWidth/2+dx*s,canvas.clientHeight/2-(dy*Math.cos(pitch)-dz*Math.sin(pitch))*s];
   }
-  function placeHit(){
-    const a=project(monitor.left,monitor.top), b=project(monitor.right,monitor.bottom), btn=monitorButton;
-    btn.hidden=!a||!b||b[0]<0||a[0]>canvas.clientWidth||b[1]<0||a[1]>canvas.clientHeight;
-    if(btn.hidden)return;
-    Object.assign(btn.style,{left:(a[0]+b[0])/2+"px",top:(a[1]+b[1])/2+"px",width:Math.max(16,b[0]-a[0])+"px",height:Math.max(12,b[1]-a[1])+"px"});
+  function placeInterface() {
+    const a = project(monitor.left, monitor.top);
+    const b = project(monitor.right, monitor.bottom);
+    const { clientWidth, clientHeight } = canvas;
+    const onScreen = a && b && b[0] > 0 && a[0] < clientWidth && b[1] > 0 && a[1] < clientHeight;
+    monitorButton.hidden = !onScreen || zooming;
+    if (onScreen) {
+      const rectangle = {
+        left: a[0] + "px",
+        top: a[1] + "px",
+        width: (b[0] - a[0]) + "px",
+        height: (b[1] - a[1]) + "px",
+      };
+      Object.assign(monitorButton.style, rectangle);
+      Object.assign(terminal.style, rectangle);
+    }
+    terminal.dataset.ready = String(Boolean(onScreen && zooming && zoom < monitorZoom() * 1.35));
+
+    if (zooming) return;
+    const portrait = clientWidth < clientHeight;
+    for (const { element, u, v } of wallItems) {
+      const point = project(portrait ? .5 + (u - .5) * .74 : u, v);
+      const visible = point && point[0] > 0 && point[0] < clientWidth && point[1] > 82 && point[1] < clientHeight - 70;
+      element.hidden = !visible;
+      if (visible) {
+        const margin = element.offsetWidth / 2 + 8;
+        element.style.left = Math.min(clientWidth - margin, Math.max(margin, point[0])) + "px";
+        element.style.top = point[1] + "px";
+      }
+    }
   }
   function createProgram(){
     const vertex="attribute vec2 p; void main(){gl_Position=vec4(p,0.,1.);}";
@@ -118,6 +178,8 @@ export function mountPanorama({ canvas, monitorButton, turn, motion, signal }) {
     gl.uniform4f(loc("water"),lakeMask.inner,lakeMask.outer,lakeMask.top,lakeMask.bottom);
     const size=loc("size"),ang=loc("angles"),lens=loc("lens"),t=loc("t");
     let prev = 0;
+    let viewportWidth = 0;
+    let viewportHeight = 0;
     let shown = -1;
     let time = 0;
     let visible = false;
@@ -155,12 +217,26 @@ export function mountPanorama({ canvas, monitorButton, turn, motion, signal }) {
       prev = ms;
       if ((!visible && shown !== -1) || document.hidden) return;
       if (!paused) time += dt;
-      if(target){const step=1-Math.exp(-dt*5);yaw+=(target.yaw-yaw)*step;pitch+=(target.pitch-pitch)*step;if(Math.abs(target.yaw-yaw)+Math.abs(target.pitch-pitch)<.001)target=null;}
+      if (canvas.clientWidth !== viewportWidth || canvas.clientHeight !== viewportHeight) {
+        viewportWidth = canvas.clientWidth;
+        viewportHeight = canvas.clientHeight;
+        if (zooming) aim("monitor");
+      }
+      if (target) {
+        const step = 1 - Math.exp(-dt * 8);
+        yaw += (target.yaw - yaw) * step;
+        pitch += (target.pitch - pitch) * step;
+        zoom += (target.zoom - zoom) * step;
+        if (Math.abs(target.yaw - yaw) + Math.abs(target.pitch - pitch) + Math.abs(target.zoom - zoom) < .001) {
+          ({ yaw, pitch, zoom } = target);
+          target = null;
+        }
+      }
       const ratio=Math.min(1.75,devicePixelRatio),w=Math.round(canvas.clientWidth*ratio),h=Math.round(canvas.clientHeight*ratio);
       if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h;gl.viewport(0,0,w,h);}
       if(shown!==Math.floor(time)){shown=Math.floor(time);drawCode(time,display);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,display);}
       gl.uniform2f(size,w,h);gl.uniform2f(ang,yaw,pitch);gl.uniform1f(lens,fov());gl.uniform1f(t,time);gl.drawArrays(gl.TRIANGLES,0,3);
-      placeHit();
+      placeInterface();
       const label = Math.cos(yaw) >= 0 ? "Look outside" : "Return to desk";
       if (turn.textContent !== label) turn.textContent = label;
       canvas.dataset.ready = "true";
