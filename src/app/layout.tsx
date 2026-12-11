@@ -40,7 +40,7 @@ export const metadata: Metadata = {
       "ML engineer in the Bay Area working on production AI systems, open-source ML tooling, deep learning systems, and generative models.",
     url: baseUrl,
     siteName: "Aryan Kumar",
-    images: [{ url: "/studio-room.webp", width: 1672, height: 941, alt: "Aryan Kumar — ML & Software Engineer" }],
+    images: [{ url: "/studio-oak.webp", width: 1672, height: 941, alt: "Aryan Kumar — ML & Software Engineer" }],
     locale: "en_US",
     type: "website",
   },
@@ -49,7 +49,7 @@ export const metadata: Metadata = {
     title: "Aryan Kumar — ML & Software Engineer",
     description:
       "ML engineer working on production AI systems, open-source ML tooling, and generative models.",
-    images: ["/studio-room.webp"],
+    images: ["/studio-oak.webp"],
   },
   robots: { index: true, follow: true },
   icons: { icon: "/favicon.svg" },

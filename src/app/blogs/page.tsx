@@ -7,8 +7,8 @@ const description = "Video generation research and release notes from Hao AI Lab
 export const metadata = {
   title,
   description,
-  openGraph: { title, description, url: "/blogs/", images: ["/studio-room.webp"] },
-  twitter: { title, description, card: "summary_large_image", images: ["/studio-room.webp"] },
+  openGraph: { title, description, url: "/blogs/", images: ["/studio-oak.webp"] },
+  twitter: { title, description, card: "summary_large_image", images: ["/studio-oak.webp"] },
 };
 
 export default function Blogs() {
