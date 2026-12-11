@@ -16,6 +16,7 @@ const objects = [
 
 // These contours follow the objects inside their responsive hit areas.
 const contours = {
+  frame: "M0 0H100V100H0Z",
   camera: "M9 89V25H35L39 8H61L66 25H91V89Z",
   books: "M10 89V4H93V89Z",
   car: "M5 85L9 69L24 51L53 47V26H59V32L74 48L80 51V32H96V54L93 55Q95 79 88 86Z",
@@ -27,7 +28,7 @@ const contours = {
 function ObjectGlow({ item }: { item: keyof typeof contours }) {
   return (
     <svg className="object-glow" aria-hidden="true" viewBox="0 0 100 100" preserveAspectRatio="none">
-      <path d={contours[item]} vectorEffect="non-scaling-stroke" />
+      <path d={contours[item]} pathLength="100" />
     </svg>
   );
 }
@@ -127,7 +128,19 @@ export function StudioScene({ sections }: { sections: Sections }) {
       <a href="#contact" className="contact-link glass" aria-haspopup="dialog" hidden={zoomed}>
         <Mail size={16} aria-hidden="true" /> Contact
       </a>
-      <div className="room">
+      <div className="room"
+        onPointerMove={(event) => {
+          if (zoomed || event.pointerType !== "mouse") return;
+          const x = .5 - event.clientX / window.innerWidth;
+          const y = .5 - event.clientY / window.innerHeight;
+          event.currentTarget.style.setProperty("--shadow-x", x * 20 + "px");
+          event.currentTarget.style.setProperty("--shadow-y", y * 9 + "px");
+        }}
+        onPointerLeave={(event) => {
+          event.currentTarget.style.removeProperty("--shadow-x");
+          event.currentTarget.style.removeProperty("--shadow-y");
+        }}
+      >
         <nav className="objects" aria-label="Explore the studio" inert={zoomed}
           onPointerMove={(event) => {
             if (event.pointerType !== "mouse" || !(event.target instanceof Element)) return;
@@ -155,9 +168,10 @@ export function StudioScene({ sections }: { sections: Sections }) {
             className="artwork"
             aria-label="Enlarge the football photograph"
             onClick={() => artwork.current?.showModal()}
-          />
+          ><ObjectGlow item="frame" /></button>
         </nav>
         <div className="screen">
+          {!zoomed && film === null && <ObjectGlow item="frame" />}
           {film !== null && <MonitorFilm index={film} paused={paused} />}
           <button ref={monitor} type="button" className="screen-preview" aria-label="Open portfolio terminal" onClick={openTerminal} hidden={zoomed || film !== null}>
             <span className="screen-user">aryan@studio ~</span>
