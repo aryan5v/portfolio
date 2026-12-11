@@ -1,16 +1,16 @@
 import type { ReactNode } from "react";
 import Image from "next/image";
 import { SiX } from "react-icons/si";
-import { ArrowUpRight, FileText, Github, Linkedin, Mail } from "lucide-react";
+import { ArrowUpRight, ChevronDown, FileText, Github, Linkedin, Mail } from "lucide-react";
 import { StudioScene } from "@/components/studio-scene";
 import { labPosts } from "@/lib/lab-posts";
 
 const socialLinks = [
-  { label: "GitHub", href: "https://github.com/aryan5v", icon: Github, color: "text-[#5c4667]" },
-  { label: "LinkedIn", href: "https://www.linkedin.com/in/aryan-kumar01", icon: Linkedin, color: "text-[#0a66c2]" },
-  { label: "Email", href: "mailto:1@aryank.xyz", icon: Mail, color: "text-[#a65336]" },
-  { label: "X", href: "https://x.com/aryan_xv", icon: SiX, color: "text-[#333c43]" },
-  { label: "Resume", href: "/resume_aryan.pdf", icon: FileText, color: "text-[#607345]" },
+  { label: "GitHub", href: "https://github.com/aryan5v", icon: Github },
+  { label: "LinkedIn", href: "https://www.linkedin.com/in/aryan-kumar01", icon: Linkedin },
+  { label: "Email", href: "mailto:1@aryank.xyz", icon: Mail },
+  { label: "X", href: "https://x.com/aryan_xv", icon: SiX },
+  { label: "Resume", href: "/resume_aryan.pdf", icon: FileText },
 ];
 
 const schoolLogo = "/462-4626870_san-jose-state-university-spartan-png-download-spartans-removebg-preview.png";
@@ -79,15 +79,7 @@ const experience = [
 
 ];
 
-const outsideWork = [
-  { label: "F1", emoji: "🏎️" },
-  { label: "Cricket", emoji: "🏏" },
-  { label: "Photography", emoji: "📸" },
-  { label: "Motorcycle", emoji: "🏍️" },
-  { label: "Ping Pong", emoji: "🏓" },
-  { label: "Soccer", emoji: "⚽" },
-  { label: "Books", emoji: "📚" },
-];
+const outsideWork = ["Formula 1", "Cricket", "Photography", "Motorcycles", "Ping pong", "Soccer", "Books"];
 
 function ExternalLink({ href, children, className = "" }: {
   href: string;
@@ -104,10 +96,11 @@ function ExternalLink({ href, children, className = "" }: {
 
 function SocialLinks() {
   return (
-    <nav aria-label="Social and contact links" className="flex flex-wrap items-center gap-2 sm:gap-3">
+    <nav aria-label="Social and contact links" className="social-list">
       {socialLinks.map((link) => (
-        <a key={link.label} href={link.href} aria-label={link.label} title={link.label} target={link.href.startsWith("mailto:") ? undefined : "_blank"} rel="noopener noreferrer" className="group inline-flex h-11 w-11 items-center justify-center rounded-sm hover:bg-accent/5">
-          <link.icon size={23} strokeWidth={1.5} aria-hidden="true" className={`social-icon ${link.color}`} />
+        <a key={link.label} href={link.href} aria-label={link.label} title={link.label} target={link.href.startsWith("mailto:") ? undefined : "_blank"} rel="noopener noreferrer" className="social-link">
+          <link.icon size={19} strokeWidth={1.5} aria-hidden="true" className="social-icon" />
+          {link.label}
         </a>
       ))}
     </nav>
@@ -119,33 +112,28 @@ export default function Home() {
     socials: <SocialLinks />,
     experience: (
       <>
-        <p className="mb-6">Read my <ExternalLink href="https://arxiv.org/abs/2609.32161">latest research preprint</ExternalLink> on arXiv.</p>
-        <div className="space-y-10">
+        <div className="timeline">
           {experience.map((item) => (
-            <article key={`${item.company}-${item.role}`} className="grid grid-cols-[40px_minmax(0,1fr)] gap-4 sm:grid-cols-[44px_minmax(0,1fr)] sm:gap-5">
-              <div className={`flex h-10 w-10 items-center justify-center rounded-sm sm:h-11 sm:w-11 ${item.company === "UC San Diego" ? "bg-[#182b49] p-1" : ""}`}>
-                <Image src={item.logo} alt="" width={44} height={44} className="max-h-full w-full object-contain" />
+            <details key={item.company} name="career">
+              <summary>
+                <Image src={item.logo} alt="" width={36} height={36} className={item.company === "UC San Diego" ? "bg-[#182b49] p-1" : ""} />
+                <span><strong>{item.company}</strong><small>{item.role} · {item.date}</small></span>
+                <ChevronDown size={16} aria-hidden="true" />
+              </summary>
+              <div className="role-detail">
+                <p>{[item.type, item.location].filter(Boolean).join(" · ")}</p>
+                {item.description && <p>{item.description}</p>}
+                {item.href && <ExternalLink href={item.href}>{item.company}</ExternalLink>}
               </div>
-              <div className="min-w-0">
-              <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-                <h3 className="text-[15px] font-medium">{item.role}</h3>
-                <p className="shrink-0 text-xs text-muted">{item.date}</p>
-              </div>
-              <p className="mt-1 text-sm text-muted">
-                {item.href ? <ExternalLink href={item.href}>{item.company}</ExternalLink> : item.company}
-                {item.type && <span> · {item.type}</span>}
-              </p>
-              {item.location && <p className="mt-1 text-xs text-muted">{item.location}</p>}
-              {item.description && <p className="mt-3 max-w-[65ch] text-sm leading-7 text-muted">{item.description}</p>}
-              </div>
-            </article>
+            </details>
           ))}
         </div>
+        <p className="mt-4 text-sm"><ExternalLink href="https://arxiv.org/abs/2609.32161">Latest preprint on arXiv</ExternalLink></p>
       </>
     ),
     writing: (
       <>
-        <p className="mb-5 text-sm text-muted">Research and releases from Hao AI Lab.</p>
+        <a href="/blogs/">All posts from Hao AI Lab ↗</a>
         <ul className="post-list">
           {labPosts.map((post) => (
             <li key={post.slug}>
@@ -158,50 +146,29 @@ export default function Home() {
       </>
     ),
     education: (
-        <div className="grid grid-cols-[40px_minmax(0,1fr)] gap-4 sm:grid-cols-[44px_minmax(0,1fr)] sm:gap-5">
-          <Image src={schoolLogo} alt="" width={44} height={44} className="h-10 w-10 object-contain sm:h-11 sm:w-11" />
-          <div className="min-w-0">
-        <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-          <h3 className="text-[15px] font-medium"><ExternalLink href="https://www.sjsu.edu" className="text-foreground">San Jose State University</ExternalLink></h3>
-          <span className="text-xs text-muted">2022 – 2026</span>
+      <div className="flex items-center gap-4">
+        <Image src={schoolLogo} alt="" width={46} height={46} className="object-contain" />
+        <div>
+          <h3 className="font-semibold"><ExternalLink href="https://www.sjsu.edu">San José State University</ExternalLink></h3>
+          <p className="text-sm text-muted">Bachelor’s in Mathematics · 2022 – 2026</p>
         </div>
-        <p className="mt-1 text-sm text-muted">Bachelor&apos;s in Mathematics</p>
-        <p className="mt-4 max-w-[65ch] text-sm leading-7 text-muted">Studying math with an eye toward machine learning, systems, and the parts of AI that reward patient fundamentals.</p>
-          </div>
-        </div>
+      </div>
     ),
     interests: (
-        <ul className="flex flex-wrap items-center gap-3 sm:gap-5">
-          {outsideWork.map((item) => (
-            <li key={item.label} className="hobby flex h-11 w-11 items-center justify-center" title={item.label}>
-              <span role="img" aria-label={item.label} className="hobby-emoji text-[28px] leading-none">{item.emoji}</span>
-            </li>
-          ))}
-        </ul>
+      <ul className="hobbies">
+        {outsideWork.map((interest) => <li key={interest}>{interest}</li>)}
+      </ul>
     ),
     contact: (
       <>
-        <div>
-          <div className="grid gap-8 md:grid-cols-[minmax(0,1fr)_auto] md:gap-12">
-            <figure className="max-w-md">
-              <blockquote className="font-serif text-xl leading-relaxed text-foreground sm:text-2xl">
-                &ldquo;Become the best in the world at what you do. Keep redefining what you do until this is true.&rdquo;
-              </blockquote>
-              <figcaption className="mt-4 text-xs text-foreground/75">— Naval Ravikant</figcaption>
-            </figure>
-            <div>
-              <p className="mb-1 text-xs text-foreground/75">Say hello</p>
-              <a href="mailto:1@aryank.xyz" className="inline-flex min-h-11 items-center gap-2 text-base hover:text-accent">1@aryank.xyz <ArrowUpRight size={14} strokeWidth={1.5} aria-hidden="true" /></a>
-            </div>
-          </div>
-        </div>
-        <p className="mt-5 text-xs text-muted">&copy; {new Date().getFullYear()} Aryan Kumar · SF Bay Area</p>
+        <a href="mailto:1@aryank.xyz" className="inline-flex items-center gap-2 text-xl font-medium tracking-tight">1@aryank.xyz <ArrowUpRight size={18} aria-hidden="true" /></a>
+        <p className="mt-1 text-sm text-muted">Aryan Kumar · SF Bay Area</p>
       </>
     ),
   };
 
   return (
-    <main className="studio-hero" aria-label="Lakeside studio">
+    <main className="studio-hero" aria-label="Aryan’s studio">
       <header className="studio-name glass">
         <Image src="/IMG_7025.JPG" alt="" width={32} height={32} priority className="studio-portrait" />
         <h1>Aryan Kumar <span lang="hi">आर्यन</span></h1>
