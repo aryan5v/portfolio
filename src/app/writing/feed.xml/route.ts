@@ -24,7 +24,7 @@ ${post.description ? `<description>${escape(post.description)}</description>\n` 
 <channel>
 <title>aryan kumar</title>
 <link>${new URL("/writing/", site).href}</link>
-<description>aryan kumar's own writing.</description>
+<description>aryan kumar</description>
 <language>en</language>
 <atom:link href="${new URL("/writing/feed.xml", site).href}" rel="self" type="application/rss+xml"/>
 ${items.join("\n")}

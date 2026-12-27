@@ -26,24 +26,22 @@ export type Post = {
   topics: string[];
   minutes: number;
   draft: boolean;
-  sample: boolean;
   cover: CoverName;
   body: string;
 };
 
 export type Heading = { id: string; text: string; depth: number };
 
-const content = path.join(process.cwd(), "content");
-const showDrafts = process.env.NODE_ENV !== "production";
+const content = path.join(process.cwd(), "content", "writing");
 
-function readPost(folder: "writing" | "samples", file: string): Post {
+function readPost(file: string): Post {
   const slug = file.slice(0, -3);
   const fail = (problem: string): never => {
-    throw new Error(`content/${folder}/${file}: ${problem}`);
+    throw new Error(`content/writing/${file}: ${problem}`);
   };
   if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(slug)) fail("use lowercase letters, numbers and hyphens in the file name");
 
-  const { data, content: body } = matter(readFileSync(path.join(content, folder, file), "utf8"));
+  const { data, content: body } = matter(readFileSync(path.join(content, file), "utf8"));
   if (!data.title) fail("add a title");
   const date = new Date(data.date);
   if (!data.date || Number.isNaN(date.getTime())) fail("add a date, such as 2027-01-15");
@@ -59,24 +57,20 @@ function readPost(folder: "writing" | "samples", file: string): Post {
     topics: (data.topics ?? []).map((topic: unknown) => String(topic).toLowerCase()),
     minutes: Math.max(1, Math.round(body.replace(/^```[\s\S]*?^```/gm, "").split(/\s+/).length / 220)),
     draft: data.draft === true,
-    sample: folder === "samples",
     cover: data.cover ?? covers[hash(slug) % covers.length],
     body,
   };
 }
 
-export function getPosts() {
-  const folders = showDrafts ? (["writing", "samples"] as const) : (["writing"] as const);
-  return folders
-    .flatMap((folder) =>
-      readdirSync(path.join(content, folder))
-        .filter((file) => file.endsWith(".md"))
-        .map((file) => readPost(folder, file)),
-    )
-    .filter((post) => showDrafts || !post.draft)
+export function getPosts({ preview = false } = {}) {
+  return readdirSync(content)
+    .filter((file) => file.endsWith(".md"))
+    .map(readPost)
+    .filter((post) => !post.draft || (preview && process.env.NODE_ENV !== "production"))
     .sort((a, b) => b.date.getTime() - a.date.getTime() || a.slug.localeCompare(b.slug));
 }
 
+export const hasPosts = () => getPosts().length > 0;
 export const topicHref = (topic: string) => `/writing/?topic=${encodeURIComponent(topic)}`;
 
 function collectHeadings(headings: Heading[]) {

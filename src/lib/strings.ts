@@ -55,7 +55,6 @@ export const strings = {
   showAll: ["show all", "सब दिखाओ"],
   contents: ["contents", "इस पोस्ट में"],
   minutes: ["min read", "मिनट"],
-  sample: ["sample", "सैंपल"],
   draft: ["draft", "ड्राफ़्ट"],
   mine: ["my own", "मेरी पोस्ट्स"],
   lab: ["with hao ai lab", "hao ai lab के साथ"],

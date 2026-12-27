@@ -46,7 +46,7 @@ export function documents() {
     `- ${link(title, `/writing/${slug}/`)} — ${date.toISOString().slice(0, 10)} · ${link("Markdown", `/markdown/post-${slug}.md`)}`,
   ).join("\n");
   const pages = new Map([
-    ["writing.md", section(`# Writing by ${name}`, writing, "## Lab posts", lab)],
+    ["writing.md", writing ? section(`# Writing by ${name}`, writing, "## Lab posts", lab) : section("# Lab posts", lab)],
     ["blogs.md", section("# Lab posts", lab)],
     ["books.md", section("# Books", books.map(({ title, author, note }) => `- ${title} — ${author}${note ? `: ${note}` : ""}`).join("\n"))],
   ]);
@@ -64,9 +64,11 @@ export function documents() {
       ...(hasPhotos ? [`- ${link("Photos", "/photos/")}`] : []),
       `- ${link("Sitemap", "/sitemap.xml")}`,
     ].join("\n"),
-    "## Writing",
-    `- ${link("Writing", "/writing/")} · ${link("Markdown", "/markdown/writing.md")} · ${link("RSS", "/writing/feed.xml")}`,
-    writing,
+    writing && section(
+      "## Writing",
+      `- ${link("Writing", "/writing/")} · ${link("Markdown", "/markdown/writing.md")} · ${link("RSS", "/writing/feed.xml")}`,
+      writing,
+    ),
     `## ${link("Lab posts", "/blogs/")} · ${link("Markdown", "/markdown/blogs.md")}`,
     lab,
   );

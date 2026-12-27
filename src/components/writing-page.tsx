@@ -33,10 +33,10 @@ export function WritingIndex({ own }: { own: boolean }) {
   const ownItems = own ? getPosts().map((post) => ({ key: post.slug, topics: post.topics, node: <CoverCard post={post} /> })) : [];
   return (
     <WritingFrame>
-      <h1><Text id={own ? "writing" : "labPosts"} /></h1>
+      <h1><Text id={ownItems.length ? "writing" : "labPosts"} /></h1>
       <PostSections
         sections={[
-          { heading: "mine", layout: "covers", items: ownItems },
+          ...(ownItems.length ? [{ heading: "mine" as const, layout: "covers" as const, items: ownItems }] : []),
           { heading: "lab", layout: "entries", items: labItems },
         ]}
       />

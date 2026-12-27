@@ -7,6 +7,7 @@ import { LanguageSwitch, Text } from "@/components/language";
 import { books } from "@/lib/books";
 import { email, social } from "@/lib/profile";
 import { hasPhotos } from "@/lib/site";
+import { hasPosts } from "@/lib/writing";
 import "@/app/site.css";
 
 const geist = Geist({ variable: "--font-geist", subsets: ["latin"] });
@@ -48,7 +49,7 @@ export function Frame({ page, side, children }: {
         {side}
         <div className="links">
           <nav>
-            {page === "writing" && <><Link prefetch={false} href="/blogs/"><Text id="labPosts" /></Link><a href="/writing/feed.xml">rss</a></>}
+            {page === "writing" && hasPosts() && <><Link prefetch={false} href="/blogs/"><Text id="labPosts" /></Link><a href="/writing/feed.xml">rss</a></>}
             <a href={`mailto:${email}`}>{email}</a>
             {Object.entries(social).map(([label, url]) => <a key={url} href={url}>{label}</a>)}
           </nav>
