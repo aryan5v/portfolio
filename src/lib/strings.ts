@@ -38,7 +38,6 @@ export const strings = {
   still: ["a snake kolam drawn in one continuous loop", "एक ही लाइन से बना स्नेक कोलम"],
   light: ["light", "लाइट"],
   dark: ["dark", "डार्क"],
-  gita: ["gita", "गीता"],
   shake: ["shake the marigold", "गेंदे को हिलाओ"],
   home: ["home", "होम"],
   missing: ["this page does not exist.", "ये पेज नहीं मिला।"],

@@ -54,7 +54,7 @@
   .offering .verse button:hover { color: var(--ink); }
 }
 .offering .verse p { margin-top: .25rem; font-size: .875rem; line-height: 1.55; text-wrap: pretty; }
-.offering .verse span { white-space: nowrap; opacity: .75; }
+.offering .verse span { display: inline-block; opacity: .75; }
 
 @media (prefers-reduced-motion: reduce) {
   .offering .flower { display: none; }
@@ -66,4 +66,7 @@
 }
 @media (max-width: 23rem) {
   .offering .verse { bottom: calc(var(--water) + 8rem); width: 8.25rem; }
+}
+@media (max-width: 21rem) {
+  .offering .verse button { font-size: .9rem; }
 }
