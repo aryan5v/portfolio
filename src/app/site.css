@@ -78,10 +78,9 @@ body:has(.site) { background: none; }
 .site .switches button:hover { color: var(--ink); }
 .site .language-switch:lang(hi) { font-size: .90625rem; translate: 0 .5px; }
 html[lang="hi"] .site { font-size: 1.0625rem; line-height: 1.75; }
-html[lang="hi"] .site :is(.entries li p, .more, .pastimes li, .quote p) { font-size: 1rem; line-height: 1.65; }
+html[lang="hi"] .site :is(.entries li p, .more, .pastimes li) { font-size: 1rem; line-height: 1.65; }
 html[lang="hi"] .site .date { font-family: var(--font-geist-mono), var(--font-devanagari), monospace; font-size: .875rem; }
 html[lang="hi"] .site :is(.cover-text p, .caption) { font-family: var(--font-geist-mono), var(--font-devanagari), monospace; font-size: .875rem; }
-html[lang="hi"] .site .quote button { font-family: inherit; line-height: 1.7; }
 .site .in-light, [data-theme="light"] .site .in-dark { display: none; }
 [data-theme="light"] .site .in-light { display: inline; }
 

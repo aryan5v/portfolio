@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { Fragment, useState } from "react";
 import Link from "next/link";
 import { useLanguage } from "@/components/language";
 import { background, university, type BackgroundEntry } from "@/lib/strings";
@@ -41,7 +41,18 @@ export function Experience({ detailed = false }: { detailed?: boolean }) {
             {university.roles.map((role) => entry(role, "h4"))}
             {detailed
               ? university.campusJobs.map((role) => entry(role, "h4"))
-              : <li><h4>{t("campusJobs")}</h4></li>}
+              : (
+                <li>
+                  <h4>
+                    {university.campusJobs.map((role, index) => (
+                      <Fragment key={role.title}>
+                        {index > 0 && ", "}
+                        <a href={role.href}>{role.short?.[hindi ? 1 : 0] ?? (hindi ? role.hi[0] : role.title)}</a>
+                      </Fragment>
+                    ))}
+                  </h4>
+                </li>
+              )}
           </ul>
         </li>
       </ul>
@@ -114,18 +125,5 @@ export function Pastimes({ photos, books }: { photos: boolean; books: boolean })
         );
       })}
     </ul>
-  );
-}
-
-export function Quote() {
-  const { t } = useLanguage();
-  const [open, setOpen] = useState(false);
-  return (
-    <div className="quote">
-      <button type="button" aria-expanded={open} onClick={() => setOpen((value) => !value)}>
-        “{t("quote")}” <span>naval ravikant</span>
-      </button>
-      <p role="status">{open && t("redefining")}</p>
-    </div>
   );
 }

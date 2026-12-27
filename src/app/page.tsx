@@ -4,7 +4,7 @@ import Link from "next/link";
 import { LatestWriting } from "@/components/cover";
 import { KolamFigure } from "@/components/kolam-figure";
 import { OfferingHand } from "@/components/offering-hand";
-import { Experience, Introduction, Pastimes, Quote } from "@/components/home-details";
+import { Experience, Introduction, Pastimes } from "@/components/home-details";
 import { Frame, Site } from "@/components/site-shell";
 import { LocalDate, Text } from "@/components/language";
 import { books } from "@/lib/books";
@@ -81,8 +81,6 @@ export default function Home() {
           <h2 id="away"><Text id="away" /></h2>
           <Pastimes books={books.length > 0} photos={hasPhotos} />
         </section>
-
-        <Quote />
       </Frame>
       <OfferingHand />
     </Site>

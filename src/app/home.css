@@ -104,10 +104,6 @@
   .home .redacted:hover { color: var(--redacted); }
 }
 
-.home .quote { margin-top: 3rem; color: var(--quiet); }
-.home .quote button { font: 1.0625rem/1.42 var(--font-garamond), Georgia, serif; cursor: default; text-wrap: pretty; }
-.home .quote p { min-height: 1.5rem; margin-top: .375rem; font-size: .875rem; line-height: 1.5rem; color: var(--ink); }
-
 @media (min-width: 58.01rem) and (max-height: 45rem) {
   .home { --edge: 1.5rem; }
   .home .intro { margin-top: 1rem; }
@@ -133,7 +129,7 @@
   .home .curve path { stroke-width: calc(1.75px - .75px * var(--fold, 0)); }
   .home .theorem { color: var(--quiet); margin: calc(-1 * var(--contact-height)) 0 0; }
   .home main { padding-block: 2.25rem 0; }
-  .home section + section, .home .quote { margin-top: 3rem; }
+  .home section + section { margin-top: 3rem; }
   .home .links { order: 1; margin-top: 1.25rem; padding-block: 1rem 2rem; border-top: 1px solid var(--line); color: var(--quiet); }
 }
 @media (max-width: 58rem) and (prefers-reduced-motion: reduce) {
