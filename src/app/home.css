@@ -1,0 +1,141 @@
+.home .intro { margin-top: 1.5rem; line-height: 1.55; text-wrap: pretty; }
+.home .intro p + p { margin-top: .875rem; }
+
+.home .curve { flex: 1; min-height: 0; margin-block: 2rem 1rem; }
+.home .curve svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.home .curve path {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: calc(2px - .75px * var(--fold, 0));
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+}
+.home .curve .curve-still { display: none; --fold: 1; }
+.home .theorem { margin-bottom: 1.5rem; font-size: .9375rem; line-height: 1.5; }
+.home math { font-family: "STIX Two Math", "Cambria Math", math; }
+
+
+.home .covers { margin-block: 1.25rem; }
+.home .more { margin-top: .875rem; font-size: .875rem; line-height: 1.55; color: var(--quiet); }
+
+.home .redacted {
+  padding-inline: .3em;
+  background: var(--redaction);
+  color: transparent;
+  line-height: 1.25;
+  white-space: nowrap;
+  user-select: none;
+  cursor: default;
+}
+.home .redacted:is(:focus-visible, [data-open="true"]) { color: var(--redacted); }
+
+.home .pastimes {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  grid-template-areas:
+    "madrid madrid ronaldo aprilia aprilia aprilia"
+    "madrid madrid ronaldo racing cricket cars"
+    "ping ping photos photos books books";
+  grid-auto-rows: 5rem;
+  gap: .375rem;
+  margin-top: 1rem;
+}
+.home .pastimes li {
+  display: grid;
+  position: relative;
+  place-items: center;
+  border-radius: 4px;
+  color: var(--quiet);
+  background: color-mix(in srgb, var(--ink) 5%, var(--canvas));
+}
+.home .pastimes a { position: absolute; inset: 0; }
+.home .pastimes button { position: absolute; inset: 0; display: grid; place-items: center; cursor: pointer; overflow: clip; border-radius: inherit; }
+.home .pastimes span { font-size: 2rem; line-height: 1; }
+.pastimes i { display: none; }
+@media (prefers-reduced-motion: no-preference) {
+  [data-tile="ronaldo"] [data-playing] span { animation: takeoff .72s ease-in-out; }
+  [data-tile="photos"] [data-playing]::after {
+    content: ""; position: absolute; inset: 0;
+    background: radial-gradient(circle at 55% 40%, white, transparent 44%);
+    animation: flash .28s ease-out both;
+  }
+  [data-tile="ping"] [data-playing]::after {
+    content: ""; position: absolute; width: .44rem; height: .44rem;
+    border-radius: 50%; background: var(--ink); animation: rally .96s linear both;
+  }
+  [data-tile="racing"] [data-playing] span { animation: race 1.2s ease-out; }
+  [data-playing] i { position: absolute; display: flex; gap: .25rem; top: .5rem; }
+  [data-playing] b { width: .45rem; height: .45rem; border-radius: 50%; background: #ff3a29; animation: lights 1.2s steps(1) both; }
+  [data-playing] b:nth-child(2) { animation-delay: .14s; animation-duration: 1.06s; }
+  [data-playing] b:nth-child(3) { animation-delay: .28s; animation-duration: .92s; }
+  [data-playing] b:nth-child(4) { animation-delay: .42s; animation-duration: .78s; }
+  [data-playing] b:nth-child(5) { animation-delay: .56s; animation-duration: .64s; }
+}
+@keyframes lights { 0% { opacity: 0; } 1%, 99% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes race { 0%, 100% { transform: none; } 15%, 95% { transform: translateY(.35rem); } }
+@keyframes flash { 0%, 100% { opacity: 0; } 15% { opacity: .85; } }
+@keyframes takeoff {
+  16% { transform: translateY(.5rem) scaleY(.8); }
+  50% { transform: translateY(-1.25rem) rotateY(180deg); }
+  83% { transform: translateY(.35rem) rotateY(360deg) scaleY(.82); }
+  100% { transform: rotateY(360deg); }
+}
+@keyframes rally {
+  0%, 100% { transform: translate(-.75rem, -.6rem); opacity: 0; }
+  12%, 62% { transform: translate(1rem, -1.5rem); opacity: 1; }
+  25%, 75% { transform: translate(2.75rem, .25rem); }
+  38%, 88% { transform: translate(.75rem, -1.5rem); opacity: 1; }
+  50% { transform: translate(-2.75rem, .25rem); }
+}
+.home [data-tile="madrid"] span { font-size: 4rem; }
+.home [data-tile="ronaldo"] span { font: 400 5.25rem/1 var(--font-geist); color: var(--ink); }
+.home [data-tile="aprilia"] span { font-size: 2.75rem; }
+@media (max-width: 70rem) and (min-width: 58.01rem), (max-width: 36rem) {
+  .home .pastimes {
+    grid-template-columns: 1fr 1fr;
+    grid-template-areas: "madrid ronaldo" "aprilia aprilia" "racing cars" "cricket ping" "photos books";
+    grid-template-rows: 6rem 4.5rem 4rem 4rem 4rem;
+  }
+  .home [data-tile="madrid"] span { font-size: 3.5rem; }
+  .home [data-tile="ronaldo"] span { font-size: 4.5rem; }
+}
+@media (hover: hover) {
+  .home .redacted:hover { color: var(--redacted); }
+}
+
+.home .quote { margin-top: 3rem; color: var(--quiet); }
+.home .quote button { font: 1.0625rem/1.42 var(--font-garamond), Georgia, serif; cursor: default; text-wrap: pretty; }
+.home .quote p { min-height: 1.5rem; margin-top: .375rem; font-size: .875rem; line-height: 1.5rem; color: var(--ink); }
+
+@media (min-width: 58.01rem) and (max-height: 45rem) {
+  .home { --edge: 1.5rem; }
+  .home .intro { margin-top: 1rem; }
+  .home .intro p + p { margin-top: .5rem; }
+  .home .curve { margin-block: 1rem; }
+  .home .theorem { margin-bottom: .75rem; }
+}
+@media (min-width: 58.01rem) and (max-height: 35rem) {
+  .home > header { position: static; min-height: 37rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home .curve .curve-live { display: none; }
+  .home .curve .curve-still { display: block; }
+}
+
+@media (max-width: 58rem) {
+  .home { --contact-height: 7rem; display: flex; flex-direction: column; padding-inline: 1.25rem; }
+  .home > header { display: contents; }
+  .home .intro { color: var(--quiet); }
+  .home .curve { position: sticky; top: 0; z-index: 1; flex: none; margin: 1.25rem -1.25rem var(--contact-height); padding: 1rem 1.25rem; background: var(--canvas); }
+  .home .curve svg { width: min(32vw, 18svh, 11rem); height: auto; aspect-ratio: 1; }
+  .home .curve path { stroke-width: calc(1.75px - .75px * var(--fold, 0)); }
+  .home .theorem { color: var(--quiet); margin: calc(-1 * var(--contact-height)) 0 0; }
+  .home main { padding-block: 2.25rem 0; }
+  .home section + section, .home .quote { margin-top: 3rem; }
+  .home .links { order: 1; margin-top: 1.25rem; padding-block: 1rem 2rem; border-top: 1px solid var(--line); color: var(--quiet); }
+}
+@media (max-width: 58rem) and (prefers-reduced-motion: reduce) {
+  .home .curve { position: static; }
+}

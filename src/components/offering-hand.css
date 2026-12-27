@@ -1,0 +1,69 @@
+.offering {
+  --hand: color-mix(in srgb, var(--ink) 27%, var(--canvas));
+  --drawing: min(27.5rem, 100vw - 4rem);
+  --water: calc(var(--drawing) * .72);
+  position: relative;
+  margin-top: clamp(2rem, 5vh, 4rem);
+  overflow-x: clip;
+  background: var(--canvas);
+  color: var(--ink);
+  fill: var(--hand);
+  stroke: var(--accent);
+}
+[data-theme="light"] .offering { --hand: var(--ink); }
+
+.offering .shore { position: relative; max-width: 77rem; margin-inline: auto; padding: 0 2rem var(--water); pointer-events: none; }
+.offering .drawing { position: relative; width: var(--drawing); aspect-ratio: 446 / 451; margin-left: auto; }
+.offering .drawing > * { position: absolute; }
+.offering .water { position: absolute; left: 0; bottom: 0; width: 100%; height: calc(var(--water) + 56px); }
+
+.offering svg { inset: 0; width: 100%; height: 100%; overflow: visible; }
+.offering .hand path { stroke: var(--canvas); stroke-width: 4.6px; paint-order: stroke; }
+.offering .stem { fill: none; stroke: var(--hand); stroke-width: 4.6px; stroke-linecap: round; }
+.offering .stem.edge { stroke: var(--canvas); stroke-width: 9.2px; }
+.offering :is(.marigold, .loose) { fill: var(--accent); stroke: none; }
+.offering .marigold use { stroke: var(--canvas); stroke-width: 1.8px; stroke-linejoin: round; paint-order: stroke; }
+.offering[data-live="true"] svg, .offering:not([data-live="true"]) :is(canvas, .flower) { visibility: hidden; }
+
+.offering .flower {
+  left: 5%;
+  top: -1%;
+  width: 38%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  pointer-events: auto;
+  touch-action: pan-y;
+  cursor: grab;
+  -webkit-tap-highlight-color: transparent;
+}
+.offering .flower[data-held] { cursor: grabbing; }
+.offering .flower:focus-visible { border-radius: 50%; }
+
+.offering .verse {
+  position: absolute;
+  z-index: 1;
+  left: calc(2rem + 23rem + clamp(3rem, 8vw, 7.5rem));
+  bottom: calc(var(--water) + 6.75rem);
+  height: 0;
+  width: 15rem;
+  color: var(--quiet);
+  pointer-events: auto;
+}
+.offering .verse button { margin-block: -.5rem; padding-block: .5rem; font: 400 1rem/1.6 var(--font-verse), var(--font-devanagari), serif; text-wrap: balance; cursor: pointer; }
+@media (hover: hover) {
+  .offering .verse button:hover { color: var(--ink); }
+}
+.offering .verse p { margin-top: .25rem; font-size: .875rem; line-height: 1.55; text-wrap: pretty; }
+.offering .verse span { white-space: nowrap; opacity: .75; }
+
+@media (prefers-reduced-motion: reduce) {
+  .offering .flower { display: none; }
+}
+@media (max-width: 58rem) {
+  .offering { --drawing: min(22rem, 100vw - 2.5rem); margin-top: 2rem; }
+  .offering .shore { padding-inline: 1.25rem; }
+  .offering .verse { left: 1.25rem; bottom: calc(var(--water) + 7.25rem); width: 10.5rem; }
+}
+@media (max-width: 23rem) {
+  .offering .verse { bottom: calc(var(--water) + 8rem); width: 8.25rem; }
+}

@@ -69,11 +69,14 @@ jobs:
         run: ${{ steps.detect-package-manager.outputs.manager }} ${{ steps.detect-package-manager.outputs.command }}
       - name: Build with Next.js
         run: ${{ steps.detect-package-manager.outputs.runner }} next build
-      - name: Verify portfolio routes and artwork
+      - name: Verify exported pages and reader files
         run: |
-          test -s out/blogs/index.html
-          test -s out/studio-oak.webp
-          test -s out/studio-oak-portrait.webp
+          for file in index.html 404.html {blogs,books,info,writing}/index.html \
+            writing/feed.xml llms.txt robots.txt sitemap.xml info.md profile.md \
+            open-source.md markdown/{books,blogs,writing}.md; do
+            test -s "out/$file" || { echo "Missing $file"; exit 1; }
+          done
+          cmp out/info.md out/profile.md
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3

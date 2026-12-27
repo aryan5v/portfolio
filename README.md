@@ -1,6 +1,6 @@
 # Aryan Kumar's portfolio
 
-An interactive studio and research portfolio built with Next.js, React, and Tailwind CSS.
+A minimal research portfolio built with Next.js, React, and Tailwind CSS.
 
 ## Local preview
 
@@ -13,15 +13,16 @@ Open http://localhost:3000. For a production preview, run `npm run build` and se
 
 ## Updating the page
 
-- Content, experience, recent-work links, social links, and education: `src/app/page.tsx`.
-- Portrait: replace `public/IMG_7025.JPG`, or change the studio identity image source in `src/app/page.tsx`.
-- Recent-update note: edit the arXiv link in Experience in `src/app/page.tsx`.
-- Studio artwork and viewer: `public/studio-oak.webp`, `public/studio-oak-portrait.webp`, and `src/components/studio-scene.tsx`.
-- The blog index lives in `src/app/blogs/page.tsx`. It shares articles and credits with the terminal via `src/lib/lab-posts.ts`.
-- Colors and typography: `src/app/globals.css` and `src/app/layout.tsx`.
-- General Sans variable webfonts and the supplied license: `public/fonts/`.
-
-The wall is a fixed composition. Three.js adds shelf geometry, frame glass, and camera reflections in `src/components/studio-depth.tsx` when WebGL 2 is available. Each object opens its corresponding portfolio section. The frame displays `public/pic-frame.jpeg`. The monitor zooms in for terminal commands. Its play button runs the scenes in `src/components/monitor-film.tsx`. The screen and object coordinates in the stylesheet are percentages of the desktop or portrait artwork.
+- Homepage: `src/app/page.tsx`. Papers, links and the profile shared with `/info/` live in `src/lib/profile.ts`. English and Hindi copy and experience are in `src/lib/strings.ts`. Use `<Text id="writing" />` from `src/components/language.tsx` in either server or client components, or `useLanguage()` in client components for attributes and word order. Posts keep their original language.
+- The export builds `/info.md` (also `/profile.md`), `/open-source.md`, `/llms.txt`, and `/markdown/` files from the same data in `src/lib/documents.ts`. Set `NEXT_PUBLIC_BASE_URL` to change the origin used for absolute links, structured data, RSS and the sitemap.
+- Layout, navigation and fonts: `src/components/site-shell.tsx`. The footer drawing is `src/components/offering-hand.tsx`; use `<OfferingHand verse={false} />` to omit the verse.
+- Colours for both themes: the top of `src/app/site.css`. The accent for both is `--accent`.
+- Snake kolam: geometry in `src/lib/kolam.ts`, scroll behaviour in `src/components/kolam-figure.tsx`.
+- Hidden details: `src/components/home-details.tsx` and `src/components/site-controls.tsx`.
+- Your own writing at `/writing/`: one markdown file per post in `content/writing/`. Run the site locally and open `/writing/how-to-add-a-post/` for the format. Posts in `content/samples/` are never published. The page's parts are in `src/components/writing-page.tsx` and `src/components/cover.tsx`.
+- Lab posts at `/blogs/`: `src/lib/lab-posts.ts`.
+- Books at `/books/`: put `<name>-280.webp` and `<name>-560.webp` in `public/covers/` and record the source in `public/covers/SOURCES.md`. Each entry in `src/lib/books.ts` needs `title`, `author`, `pages`, `cover` (the name), `ratio` (width divided by height), `spine` and `lettering`. The last two are colours; `note` is optional.
+- Photos at `/photos/`: see `photos/README.md` for the originals folder, conversion and captions. Only the local photo preview uses placeholders. Until you add photos, the exported page shows the not-found view and the homepage photo tile is not linked.
 
 ## Checks
 

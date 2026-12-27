@@ -1,41 +1,17 @@
-import Link from "next/link";
-import { ArrowLeft, ArrowUpRight } from "lucide-react";
-import { labPosts } from "@/lib/lab-posts";
+import type { Metadata } from "next";
+import { WritingIndex } from "@/components/writing-page";
 
-const title = "Blogs — Aryan Kumar";
-const description = "Video generation research and release notes from Hao AI Lab and FastVideo.";
-export const metadata = {
+const title = "lab posts | aryan kumar";
+const description = "video generation research and release notes from hao ai lab and fastvideo.";
+
+export const metadata: Metadata = {
   title,
   description,
-  openGraph: { title, description, url: "/blogs/", images: ["/studio-oak.webp"] },
-  twitter: { title, description, card: "summary_large_image", images: ["/studio-oak.webp"] },
+  alternates: { canonical: "/blogs/", types: { "text/markdown": "/markdown/blogs.md" } },
+  openGraph: { title, description, url: "/blogs/", siteName: "aryan kumar", type: "website" },
+  twitter: { title, description, card: "summary" },
 };
 
-export default function Blogs() {
-  return (
-    <main className="journal">
-      <div className="journal-sheet glass">
-        <Link href="/" className="back-link"><ArrowLeft size={16} aria-hidden="true" /> Back to studio</Link>
-        <header>
-          <h1>Blogs</h1>
-          <p>Aryan Kumar · Hao AI Lab</p>
-        </header>
-        <ol>
-          {labPosts.map((post) => (
-            <li key={post.slug}>
-              <a href={`https://haoailab.com/blogs/${post.slug}/`} target="_blank" rel="noopener noreferrer">
-                <span className="journal-date">{post.published}</span>
-                <span>
-                  <strong>{post.title}</strong>
-                  <small>{post.credit}</small>
-                  {post.description && <small>{post.description}</small>}
-                </span>
-                <ArrowUpRight size={18} aria-hidden="true" />
-              </a>
-            </li>
-          ))}
-        </ol>
-      </div>
-    </main>
-  );
+export default function LabPosts() {
+  return <WritingIndex own={false} />;
 }

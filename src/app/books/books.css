@@ -1,0 +1,142 @@
+.books {
+  --gutter: 2rem;
+  --cover: clamp(12.5rem, 34vh, 16rem);
+  --turn: 640ms cubic-bezier(.3, .65, .2, 1);
+}
+.books main { flex: 1; display: flex; flex-direction: column; justify-content: center; padding-block: 3rem; }
+.books h1 { font-size: 1.375rem; line-height: 1.3; letter-spacing: -.008em; }
+
+.books .bookcase { container-type: inline-size; margin-inline: calc(-1 * var(--gutter)); }
+.books .shelf {
+  --unit: 1rem;
+  --room: calc(var(--cover) + .5rem);
+  display: flex;
+  align-items: flex-end;
+  gap: 2px;
+  padding: 2rem var(--gutter) 2.5rem;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
+}
+.books .shelf::after { content: ""; order: 999; flex: none; width: calc(var(--room) - 2.5rem); }
+
+.books .shelf li {
+  --depth: calc(var(--thickness) * var(--unit));
+  --width: calc(var(--cover) * var(--size));
+  position: relative;
+  flex: none;
+  width: var(--depth);
+  height: calc(var(--width) / var(--ratio));
+  will-change: transform;
+}
+.books .shelf [data-after] { transform: translateX(calc(var(--cover) * var(--opened-size, 1) + 6px - var(--opened) * var(--unit))); }
+.books .shelf [data-open] { z-index: 1; }
+
+.books .shelf button { display: block; width: 100%; height: 100%; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.books .shelf button:focus-visible { outline: none; }
+
+.books .volume {
+  position: relative;
+  display: block;
+  height: 100%;
+  pointer-events: none;
+  transform-style: preserve-3d;
+  transform-origin: 100% 100%;
+  transform: translateX(0px) perspective(110rem) translateX(0px) rotateY(0deg);
+}
+.books [data-open] .volume {
+  --eye: calc(var(--width) * .75);
+  transform: translateX(var(--eye)) perspective(110rem) translateX(calc(-1 * var(--eye) - var(--depth))) rotateY(-95.5deg);
+}
+.books :is(.spine, .cover-board, .page-edges) { position: absolute; top: 0; bottom: 0; overflow: hidden; backface-visibility: hidden; }
+
+.books .spine {
+  left: 0;
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: .75rem;
+  padding: 1.125rem 0;
+  writing-mode: vertical-rl;
+  border-radius: 5px 5px 3px 3px;
+  color: var(--lettering);
+  background:
+    linear-gradient(90deg, rgb(0 0 0 / .3), rgb(0 0 0 / .06) 14%, rgb(255 255 255 / .16) 34%, rgb(255 255 255 / .04) 56%, rgb(0 0 0 / .1) 82%, rgb(0 0 0 / .34)),
+    var(--spine);
+}
+.books .cover-board {
+  left: 100%;
+  width: var(--width);
+  border-radius: 3px 6px 6px 3px;
+  background: var(--spine);
+  transform-origin: 0 50%;
+  transform: rotateY(90deg);
+}
+.books .cover-board img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.books .cover-board::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 14px;
+  background: linear-gradient(90deg, rgb(0 0 0 / .22), rgb(255 255 255 / .16) 3px, transparent 6px, rgb(0 0 0 / .2) 9px, rgb(255 255 255 / .14) 11px, transparent);
+}
+.books .page-edges {
+  top: 4px;
+  bottom: 3px;
+  left: 2px;
+  right: 2px;
+  background: repeating-linear-gradient(90deg, #e9e2d2 0 1px, #cfc6b3 1px 2px);
+  transform: translateZ(calc(-1 * var(--width) + 3px)) rotateY(180deg);
+}
+
+.books :is(.spine, .cover-board)::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: #000;
+  opacity: 0;
+}
+.books [data-open] .spine::after { opacity: .45; }
+.books li:not([data-open]) .cover-board::after { opacity: .35; }
+.books .sheen {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(105deg, transparent 20%, rgb(255 255 255 / .26) 50%, transparent 80%);
+  transform: translateX(-100%);
+}
+.books [data-open] .sheen { transform: translateX(100%); }
+
+.books .shelf li::before, .books .shelf li::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: 0;
+  width: 100%;
+  height: 1.75rem;
+  background:
+    linear-gradient(rgb(0 0 0 / .4), transparent 5px),
+    linear-gradient(color-mix(in srgb, var(--spine) 26%, transparent), transparent);
+}
+.books .shelf li::after { width: var(--width); opacity: 0; transform: scaleX(.15); transform-origin: 0 0; }
+.books .shelf [data-open]::before { opacity: 0; }
+.books .shelf [data-open]::after { opacity: 1; transform: none; }
+
+.books :is(.title, .author) { text-transform: lowercase; }
+.books .title { font: 1.125rem/1.15 var(--font-garamond), Georgia, serif; text-wrap: balance; }
+.books [data-long] .title { font-size: 1.0625rem; }
+.books .author { max-height: 45%; font-size: .75rem; line-height: 1.2; text-align: end; text-wrap: balance; }
+
+.books button:focus-visible :is(.spine, .cover-board) { outline: 2px solid var(--lettering); outline-offset: -4px; }
+
+@container (min-width: 40rem) {
+  .books .shelf { --unit: min(1rem, calc((100cqw - 2 * var(--gutter) - var(--room) - 2px * var(--count)) / var(--total))); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .books .shelf li, .books .volume, .books .sheen { transition: transform var(--turn); }
+  .books .shelf li::before, .books .shelf li::after, .books :is(.spine, .cover-board)::after { transition: opacity var(--turn), transform var(--turn); }
+}
+@media (max-width: 58rem) {
+  .books { --gutter: 1.25rem; }
+}

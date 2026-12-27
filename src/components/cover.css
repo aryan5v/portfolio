@@ -1,0 +1,36 @@
+.cover {
+  display: flex;
+  flex-direction: column;
+  overflow: clip;
+  border-radius: 4px;
+  background: var(--field);
+}
+.cover[data-cover="marigold"] { --field: #d3dfeb; --text: #1d2230; --rice: #fff; --light: #b7cee8, #dbe2ec 22%, #f6d9b4 48%, #fdb667 72%, #f8893f; }
+.cover[data-cover="neel"] { --field: #23285a; --text: #f4f1fa; --rice: #efe9ff; --light: #4353ad, #6a6fc8 25%, #c48fd0 52%, #f5a5b4 78%, #f98d9b; }
+.cover[data-cover="mor"] { --field: #06232d; --text: #eef8f4; --rice: #e6fff4; --light: #0b3a78, #0b6f8c 30%, #2fa79a 58%, #94dcb9 82%, #d6f7d8; }
+
+.cover-text { padding: 1rem 1rem .5rem; color: var(--text); }
+.kolam { position: relative; margin-top: auto; }
+.kolam > * { position: absolute; inset: 0; width: 100%; height: 100%; }
+.kolam-light { background: linear-gradient(in oklab, var(--light)); }
+.kolam-light::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96'%3E%3Cfilter id='g' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.3' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='1.4 0 0 0 -.2 1.4 0 0 0 -.2 1.4 0 0 0 -.2 0 0 0 0 1'/%3E%3C/filter%3E%3Crect width='96' height='96' filter='url(%23g)'/%3E%3C/svg%3E");
+  opacity: .42;
+  mix-blend-mode: overlay;
+}
+.kolam use { fill: none; stroke: var(--rice); stroke-width: 1.5px; vector-effect: non-scaling-stroke; }
+
+.covers { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 12.5rem), 1fr)); gap: 2.5rem 1.25rem; }
+.covers li { display: flex; flex-direction: column; }
+.site .covers .cover-link { display: block; color: inherit; text-decoration: none; }
+.site .covers .cover-link:is(:hover, :focus-visible) h3 { text-decoration: underline 1px var(--accent); text-underline-offset: .22em; }
+.covers .cover { aspect-ratio: 5 / 7; }
+.covers h3 { padding: 0; border: 0; font-size: 1.125rem; line-height: 1.3; font-weight: 400; letter-spacing: -.008em; text-wrap: balance; overflow-wrap: break-word; }
+.covers .cover p { margin-top: .5rem; font: .75rem/1.4 var(--font-geist-mono), ui-monospace, monospace; }
+.covers .about { margin-top: .75rem; font-size: .875rem; line-height: 1.55; color: var(--quiet); text-wrap: pretty; }
+.site .topics { display: flex; flex-wrap: wrap; gap: 0 1rem; font-size: .875rem; line-height: 1.55; color: var(--quiet); }
+.covers .topics { margin-top: .375rem; }
+@media (max-width: 30rem) { .covers .cover { aspect-ratio: auto; } }
