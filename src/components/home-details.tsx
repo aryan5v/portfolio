@@ -21,7 +21,8 @@ export function Introduction({ home = false }: { home?: boolean }) {
 export function Experience({ detailed = false }: { detailed?: boolean }) {
   const { hindi, t } = useLanguage();
   function entry(row: BackgroundEntry, Heading: "h3" | "h4") {
-    const [title, date, detail] = hindi ? row.hi : [row.title, row.date, row.detail];
+    const [fullTitle, date, detail] = hindi ? row.hi : [row.title, row.date, row.detail];
+    const title = !detailed && row.shortTitle ? row.shortTitle[hindi ? 1 : 0] : fullTitle;
     return (
       <li key={row.title}>
         <Heading>{row.href ? <a href={row.href}>{title}</a> : title}</Heading>
@@ -34,11 +35,11 @@ export function Experience({ detailed = false }: { detailed?: boolean }) {
     <section aria-labelledby="background">
       <h2 id="background">{t("background")}</h2>
       <ul className="entries">
+        {background.map((row) => entry(row, "h3"))}
         <li>
           <h3><a href={university.href} lang="en">{university.title}</a></h3>
           <ul className="campus">{university.roles.map((role) => entry(role, "h4"))}</ul>
         </li>
-        {background.map((row) => entry(row, "h3"))}
       </ul>
     </section>
   );

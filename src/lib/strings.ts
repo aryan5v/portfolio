@@ -73,6 +73,7 @@ export type Label = keyof typeof strings;
 
 export type BackgroundEntry = {
   title: string;
+  shortTitle?: [string, string];
   href?: string;
   date?: string;
   detail: string;
@@ -103,20 +104,28 @@ export const university = {
       hi: ["रिसर्च असिस्टेंट", "मार्च – अक्टूबर 2025", "रिसर्च फ़ाउंडेशन में डॉ. Costanza Rampini के साथ फ़ोटो और मैप डेटा से कचरे का अंदाज़ा लगाया।"],
     },
     {
+      title: "data and software engineer, spartan racing",
+      date: "may 2024 – aug 2025",
+      detail: "used formula sae car telemetry to predict tire slip ratio.",
+      hi: ["डेटा और सॉफ़्टवेयर इंजीनियर, Spartan Racing", "मई 2024 – अगस्त 2025", "Formula SAE कार के सेंसर डेटा से प्रेडिक्ट किया कि टायर कितना स्लिप करेंगे।"],
+    },
+    {
+      title: "interlibrary loan student assistant",
+      shortTitle: ["library assistant, interlibrary loan", "लाइब्रेरी असिस्टेंट, इंटरलाइब्रेरी लोन"],
+      date: "apr 2023 – feb 2024",
+      detail: "handled interlibrary loans at king library.",
+      hi: ["इंटरलाइब्रेरी लोन स्टूडेंट असिस्टेंट", "अप्रैल 2023 – फ़रवरी 2024", "किंग लाइब्रेरी में दूसरी लाइब्रेरी से किताबें मँगाने और भेजने में मदद की।"],
+    },
+    {
       title: "spartan spark leader",
       detail: "mentored first-year students.",
       hi: ["Spartan Spark लीडर", undefined, "फ़र्स्ट ईयर के स्टूडेंट्स की मदद की।"],
     },
     {
       title: "student ambassador (campus tours)",
+      shortTitle: ["student ambassador", "स्टूडेंट एम्बैसडर"],
       detail: "led campus tours and answered visitors’ questions about student life.",
       hi: ["स्टूडेंट एम्बैसडर (कैंपस टूर)", undefined, "लोगों को कैंपस घुमाया और कॉलेज लाइफ़ से जुड़े सवालों के जवाब दिए।"],
-    },
-    {
-      title: "interlibrary loan student assistant",
-      date: "apr 2023 – feb 2024",
-      detail: "handled interlibrary loans at king library.",
-      hi: ["इंटरलाइब्रेरी लोन स्टूडेंट असिस्टेंट", "अप्रैल 2023 – फ़रवरी 2024", "किंग लाइब्रेरी में दूसरी लाइब्रेरी से किताबें मँगाने और भेजने में मदद की।"],
     },
     {
       title: "orientation leader",
@@ -139,11 +148,5 @@ export const background: BackgroundEntry[] = [
     date: "may – aug 2025",
     detail: "automated checks on wireless test data with python.",
     hi: ["सॉफ़्टवेयर और डेटा इंटर्न, UL Solutions", "मई – अगस्त 2025", "वायरलेस टेस्ट का डेटा चेक करने के लिए Python स्क्रिप्ट लिखीं।"],
-  },
-  {
-    title: "data and software engineer, spartan racing",
-    date: "may 2024 – aug 2025",
-    detail: "used formula sae car telemetry to predict tire slip ratio.",
-    hi: ["डेटा और सॉफ़्टवेयर इंजीनियर, Spartan Racing", "मई 2024 – अगस्त 2025", "Formula SAE कार के सेंसर डेटा से प्रेडिक्ट किया कि टायर कितना स्लिप करेंगे।"],
   },
 ];

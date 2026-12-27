@@ -38,9 +38,9 @@ export const info = section(
   )),
   "## Background",
   [
+    ...background.map(experience),
     `- ${link(university.title, university.href)}`,
     ...university.roles.map((role) => `  ${experience(role)}`),
-    ...background.map(experience),
   ].join("\n"),
   "## Open source",
   openSource,
