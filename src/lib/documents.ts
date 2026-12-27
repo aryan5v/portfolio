@@ -2,7 +2,7 @@ import { books } from "@/lib/books";
 import { labPosts } from "@/lib/lab-posts";
 import { contributions, email, mergedWork, name, papers, social, work } from "@/lib/profile";
 import { absolute, hasPhotos } from "@/lib/site";
-import { background, strings } from "@/lib/strings";
+import { background, strings, university, type BackgroundEntry } from "@/lib/strings";
 import { getPosts } from "@/lib/writing";
 
 const link = (text: string, url: string) => `[${text}](${absolute(url)})`;
@@ -23,6 +23,10 @@ export const openSource = section(
   )),
 );
 
+function experience({ title, date, detail, href }: BackgroundEntry) {
+  return `- ${href ? link(title, href) : title}${date ? `, ${date}` : ""}. ${detail}`;
+}
+
 export const info = section(
   `# ${name}`,
   ...work.map((line) => line.map((part) => typeof part === "string" ? strings[part][0] : link(part.text, part.href)).join("")),
@@ -33,7 +37,11 @@ export const info = section(
     `${strings[paper.detail][0]} ${link(strings[paper.label][0], paper.link)}`,
   )),
   "## Background",
-  background.map(({ title, date, detail, href }) => `- ${href ? link(title, href) : title}, ${date}. ${detail}`).join("\n"),
+  [
+    `- ${link(university.title, university.href)}`,
+    ...university.roles.map((role) => `  ${experience(role)}`),
+    ...background.map(experience),
+  ].join("\n"),
   "## Open source",
   openSource,
   "## Contact",

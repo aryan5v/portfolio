@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { useLanguage } from "@/components/language";
-import { background } from "@/lib/strings";
+import { background, university, type BackgroundEntry } from "@/lib/strings";
 import { work } from "@/lib/profile";
 
 export function Introduction({ home = false }: { home?: boolean }) {
@@ -20,20 +20,25 @@ export function Introduction({ home = false }: { home?: boolean }) {
 
 export function Experience({ detailed = false }: { detailed?: boolean }) {
   const { hindi, t } = useLanguage();
+  function entry(row: BackgroundEntry, Heading: "h3" | "h4") {
+    const [title, date, detail] = hindi ? row.hi : [row.title, row.date, row.detail];
+    return (
+      <li key={row.title}>
+        <Heading>{row.href ? <a href={row.href}>{title}</a> : title}</Heading>
+        {date && <span className="date">{date}</span>}
+        {detailed && <p>{detail}</p>}
+      </li>
+    );
+  }
   return (
     <section aria-labelledby="background">
       <h2 id="background">{t("background")}</h2>
       <ul className="entries">
-        {background.map((row) => {
-          const [title, date, detail] = hindi ? row.hi : [row.title, row.date, row.detail];
-          return (
-            <li key={row.title}>
-              <h3>{row.href ? <a href={row.href}>{title}</a> : title}</h3>
-              <span className="date">{date}</span>
-              {detailed && detail && <p>{detail}</p>}
-            </li>
-          );
-        })}
+        <li>
+          <h3><a href={university.href} lang="en">{university.title}</a></h3>
+          <ul className="campus">{university.roles.map((role) => entry(role, "h4"))}</ul>
+        </li>
+        {background.map((row) => entry(row, "h3"))}
       </ul>
     </section>
   );

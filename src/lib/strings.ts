@@ -71,14 +71,62 @@ export const topics: Record<string, string> = {
 
 export type Label = keyof typeof strings;
 
-export const background = [
-  {
-    href: "https://www.sjsu.edu/math/",
-    title: "mathematics, san josé state university",
-    date: "graduating may 2027",
-    detail: "bachelor’s in mathematics. linear algebra, real analysis, numerical analysis, optimization, graph theory and cryptography.",
-    hi: ["मैथ, san josé state university", "मई 2027 में ग्रैजुएशन", "मैथ में बैचलर्स। लीनियर एल्जेब्रा, रियल एनालिसिस, न्यूमेरिकल एनालिसिस, ऑप्टिमाइज़ेशन, ग्राफ़ थ्योरी और क्रिप्टोग्राफ़ी पढ़ी।"],
-  },
+export type BackgroundEntry = {
+  title: string;
+  href?: string;
+  date?: string;
+  detail: string;
+  hi: [string, string | undefined, string];
+};
+
+export const university = {
+  title: "san josé state university",
+  href: "https://www.sjsu.edu/",
+  roles: [
+    {
+      title: "bachelor’s in mathematics",
+      href: "https://www.sjsu.edu/math/",
+      date: "2022 – may 2027",
+      detail: "coursework included real analysis, optimization and graph theory.",
+      hi: ["मैथ में बैचलर्स", "2022 – मई 2027", "रियल एनालिसिस, ऑप्टिमाइज़ेशन और ग्राफ़ थ्योरी पढ़ी।"],
+    },
+    {
+      title: "data analyst intern",
+      date: "feb 2025 – may 2026",
+      detail: "built survey pipelines, job placement models and dashboards for the career center.",
+      hi: ["डेटा एनालिस्ट इंटर्न", "फ़रवरी 2025 – मई 2026", "करियर सेंटर के लिए सर्वे की डेटा पाइपलाइन, प्लेसमेंट मॉडल और डैशबोर्ड बनाए।"],
+    },
+    {
+      title: "research assistant",
+      date: "mar – oct 2025",
+      detail: "analyzed photos and maps for dr. costanza rampini’s trash assessment study.",
+      hi: ["रिसर्च असिस्टेंट", "मार्च – अक्टूबर 2025", "रिसर्च फ़ाउंडेशन में डॉ. Costanza Rampini के साथ फ़ोटो और मैप डेटा से कचरे का अंदाज़ा लगाया।"],
+    },
+    {
+      title: "spartan spark leader",
+      detail: "mentored first-year students.",
+      hi: ["Spartan Spark लीडर", undefined, "फ़र्स्ट ईयर के स्टूडेंट्स की मदद की।"],
+    },
+    {
+      title: "student ambassador (campus tours)",
+      detail: "led campus tours and answered visitors’ questions about student life.",
+      hi: ["स्टूडेंट एम्बैसडर (कैंपस टूर)", undefined, "लोगों को कैंपस घुमाया और कॉलेज लाइफ़ से जुड़े सवालों के जवाब दिए।"],
+    },
+    {
+      title: "interlibrary loan student assistant",
+      date: "apr 2023 – feb 2024",
+      detail: "handled interlibrary loans at king library.",
+      hi: ["इंटरलाइब्रेरी लोन स्टूडेंट असिस्टेंट", "अप्रैल 2023 – फ़रवरी 2024", "किंग लाइब्रेरी में दूसरी लाइब्रेरी से किताबें मँगाने और भेजने में मदद की।"],
+    },
+    {
+      title: "orientation leader",
+      detail: "introduced new students to campus during orientation.",
+      hi: ["ओरिएंटेशन लीडर", undefined, "ओरिएंटेशन के दौरान नए स्टूडेंट्स को कैंपस से परिचित कराया।"],
+    },
+  ] satisfies BackgroundEntry[],
+};
+
+export const background: BackgroundEntry[] = [
   {
     href: "https://www.boardwalktech.com",
     title: "member of technical staff, boardwalktech",
@@ -93,27 +141,9 @@ export const background = [
     hi: ["सॉफ़्टवेयर और डेटा इंटर्न, UL Solutions", "मई – अगस्त 2025", "वायरलेस टेस्ट का डेटा चेक करने के लिए Python स्क्रिप्ट लिखीं।"],
   },
   {
-    title: "research assistant, sjsu research foundation",
-    date: "mar – oct 2025",
-    detail: "classified images for rapid trash assessment and analyzed spatial data with dr. costanza rampini.",
-    hi: ["रिसर्च असिस्टेंट, SJSU रिसर्च फ़ाउंडेशन", "मार्च – अक्टूबर 2025", "डॉ. Costanza Rampini के साथ फ़ोटो से कचरे का अंदाज़ा लगाने और मैप डेटा पर काम किया।"],
-  },
-  {
-    title: "data analyst intern, sjsu career center",
-    date: "feb 2025 – may 2026",
-    detail: "built survey pipelines, job placement models and dashboards.",
-    hi: ["डेटा एनालिस्ट इंटर्न, SJSU करियर सेंटर", "फ़रवरी 2025 – मई 2026", "सर्वे के लिए डेटा पाइपलाइन, प्लेसमेंट मॉडल और डैशबोर्ड बनाए।"],
-  },
-  {
     title: "data and software engineer, spartan racing",
     date: "may 2024 – aug 2025",
     detail: "used formula sae car telemetry to predict tire slip ratio.",
     hi: ["डेटा और सॉफ़्टवेयर इंजीनियर, Spartan Racing", "मई 2024 – अगस्त 2025", "Formula SAE कार के सेंसर डेटा से प्रेडिक्ट किया कि टायर कितना स्लिप करेंगे।"],
-  },
-  {
-    title: "spartan spark leader, sjsu",
-    date: "aug 2023 – dec 2024",
-    detail: "mentored first-year students.",
-    hi: ["Spartan Spark लीडर, SJSU", "अगस्त 2023 – दिसंबर 2024", "फ़र्स्ट ईयर के स्टूडेंट्स की मदद की।"],
   },
 ];
