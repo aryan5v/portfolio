@@ -8,7 +8,6 @@ Primary page:
 Useful agent-readable files:
 - /profile.md - concise professional profile, interests, contact, and links
 - /open-source.md - selected open-source and research-adjacent work
-- /resume_aryan.pdf - resume
 
 High-level positioning:
 - ML engineer interested in deep learning systems, generative models, and the software around them.

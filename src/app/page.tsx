@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import Image from "next/image";
 import { SiX } from "react-icons/si";
-import { ArrowUpRight, ChevronDown, FileText, Github, Linkedin, Mail } from "lucide-react";
+import { ArrowUpRight, ChevronDown, Github, Linkedin, Mail } from "lucide-react";
 import { StudioScene } from "@/components/studio-scene";
 import { labPosts } from "@/lib/lab-posts";
 
@@ -10,7 +10,6 @@ const socialLinks = [
   { label: "LinkedIn", href: "https://www.linkedin.com/in/aryan-kumar01", icon: Linkedin },
   { label: "Email", href: "mailto:1@aryank.xyz", icon: Mail },
   { label: "X", href: "https://x.com/aryan_xv", icon: SiX },
-  { label: "Resume", href: "/resume_aryan.pdf", icon: FileText },
 ];
 
 const schoolLogo = "/462-4626870_san-jose-state-university-spartan-png-download-spartans-removebg-preview.png";

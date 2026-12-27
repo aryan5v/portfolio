@@ -25,7 +25,6 @@ const contours = {
   car: "M5 85L9 69L24 51L53 47V26H59V32L74 48L80 51V32H96V54L93 55Q95 79 88 86Z",
   campus: "M12 89V40L38 36L49 11L60 36L86 40V89Z",
   mac: "M6 79V22L16 9H86L95 22V79Q95 84 90 84H11Q6 84 6 79Z",
-  papers: "M7 85V21L24 8H96V85Z",
 };
 
 function ObjectGlow({ item }: { item: keyof typeof contours }) {
@@ -39,7 +38,7 @@ function ObjectGlow({ item }: { item: keyof typeof contours }) {
 type PanelId = (typeof objects)[number]["id"];
 type Line = { command: string; text?: ReactNode; panel?: PanelId };
 type Sections = Record<PanelId, ReactNode>;
-const commands = "socials · blogs · resume · experience · education · interests · contact · photo · clear · exit";
+const commands = "socials · blogs · experience · education · interests · contact · photo · clear · exit";
 
 export function StudioScene({ sections }: { sections: Sections }) {
   const monitor = useRef<HTMLButtonElement>(null);
@@ -105,9 +104,7 @@ export function StudioScene({ sections }: { sections: Sections }) {
       return;
     } else {
       const panel = objects.find(({ id }) => id === (name === "blogs" ? "writing" : name));
-      const text = name === "resume" || name === "résumé"
-        ? <a href="/resume_aryan.pdf" target="_blank" rel="noopener noreferrer">Open résumé ↗</a>
-        : name === "help" || name === "ls" ? commands : "Unknown command. Type help.";
+      const text = name === "help" || name === "ls" ? commands : "Unknown command. Type help.";
       setLines((previous) => [
         ...previous.slice(-3),
         { command: command.trim(), ...(panel ? { panel: panel.id } : { text }) },
@@ -162,10 +159,6 @@ export function StudioScene({ sections }: { sections: Sections }) {
               <span className="object-label glass">{label}</span>
             </a>
           ))}
-          <a href="/resume_aryan.pdf" target="_blank" rel="noopener noreferrer" className="object papers tint-sky">
-            <ObjectGlow item="papers" />
-            <span className="object-label glass">Résumé</span>
-          </a>
           <button
             type="button"
             className="artwork"
