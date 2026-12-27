@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { Text } from "@/components/language";
 import { Frame, Site } from "@/components/site-shell";
 import photos from "@/lib/photos.json";
+import { sharing } from "@/lib/sharing";
 import "./photos.css";
 
 const title = "photos, aryan kumar";
@@ -12,8 +13,7 @@ const description = "photos by aryan kumar.";
 export const metadata: Metadata = {
   title,
   description,
-  openGraph: { title, description, url: "/photos/", siteName: "aryan kumar", locale: "en_US", type: "website" },
-  twitter: { title, description, card: "summary" },
+  ...sharing("photos", title, description, "/photos/"),
 };
 
 export default function Photos() {

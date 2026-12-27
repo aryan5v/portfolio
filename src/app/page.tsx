@@ -12,6 +12,7 @@ import { papers } from "@/lib/profile";
 import { StructuredData } from "@/components/structured-data";
 import { hasPhotos, person } from "@/lib/site";
 import { strings } from "@/lib/strings";
+import { sharing } from "@/lib/sharing";
 import "./home.css";
 
 const title = "aryan kumar";
@@ -21,8 +22,7 @@ export const metadata: Metadata = {
   title,
   description,
   alternates: { canonical: "/", types: { "text/markdown": "/info.md" } },
-  openGraph: { title, description, url: "/", siteName: title, locale: "en_US", type: "website" },
-  twitter: { title, description, card: "summary" },
+  ...sharing("home", title, description, "/"),
 };
 
 const equipotence = `<math><mrow><mo stretchy="false">|</mo><mi>ℝ</mi><mo stretchy="false">|</mo></mrow><mo>=</mo><mrow><mo stretchy="false">|</mo><msup><mi>ℝ</mi><mi>n</mi></msup><mo stretchy="false">|</mo></mrow></math>`;

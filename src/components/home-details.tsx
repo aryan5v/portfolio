@@ -1,16 +1,51 @@
 "use client";
 
-import { Fragment, useState } from "react";
+import { Fragment, useEffect, useState } from "react";
 import Link from "next/link";
 import { useLanguage } from "@/components/language";
 import { background, university, type BackgroundEntry } from "@/lib/strings";
 import { work } from "@/lib/profile";
+import { TowerHall } from "@/components/tower-hall";
+
+function Portrait() {
+  return (
+    <picture>
+      <source type="image/webp" srcSet="/aryan-88.webp 1x, /aryan-176.webp 2x, /aryan-264.webp 3x" />
+      <img className="portrait" src="/aryan-88.webp" alt="aryan kumar in a cap that reads /verb/: building" width="88" height="88" />
+    </picture>
+  );
+}
+
+function Greeting({ text }: { text: string }) {
+  const [open, setOpen] = useState(false);
+  const end = text.indexOf(",");
+  return (
+    <>
+      <span className="greeting">
+        <button
+          type="button"
+          aria-expanded={open}
+          onPointerEnter={(event) => { if (event.pointerType === "mouse") setOpen(true); }}
+          onPointerLeave={(event) => { if (event.pointerType === "mouse") setOpen(false); }}
+          onFocus={(event) => { if (event.currentTarget.matches(":focus-visible")) setOpen(true); }}
+          onBlur={() => setOpen(false)}
+          onClick={() => setOpen((visible) => !visible)}
+          onKeyDown={(event) => { if (event.key === "Escape") setOpen(false); }}
+        >{text.slice(0, end)}</button>
+        {open && <Portrait />}
+      </span>
+      {text.slice(end)}
+    </>
+  );
+}
 
 export function Introduction({ home = false }: { home?: boolean }) {
   const { t } = useLanguage();
   return (
     <>
-      {work.map((line) => (
+      {!home && <Portrait />}
+      <p>{home ? <Greeting text={t("intro")} /> : t("intro")}</p>
+      {work.slice(1).map((line) => (
         <p key={line[0]}>{line.map((part) => typeof part === "string" ? t(part) : <a key={part.href} href={part.href}>{part.text}</a>)}</p>
       ))}
       {home && <p>{t("next")} <Redacted /></p>}
@@ -20,6 +55,13 @@ export function Introduction({ home = false }: { home?: boolean }) {
 
 export function Experience({ detailed = false }: { detailed?: boolean }) {
   const { hindi, t } = useLanguage();
+  const [open, setOpen] = useState(false);
+  useEffect(() => {
+    if (!open) return;
+    const close = (event: KeyboardEvent) => { if (event.key === "Escape") setOpen(false); };
+    window.addEventListener("keydown", close);
+    return () => window.removeEventListener("keydown", close);
+  }, [open]);
   function entry(row: BackgroundEntry, Heading: "h3" | "h4") {
     const [title, date, detail] = hindi ? row.hi : [row.title, row.date, row.detail];
     return (
@@ -36,7 +78,12 @@ export function Experience({ detailed = false }: { detailed?: boolean }) {
       <ul className="entries">
         {background.map((row) => entry(row, "h3"))}
         <li>
-          <h3><a href={university.href} lang="en">{university.title}</a></h3>
+          <h3>
+            <button type="button" className="university" lang="en" aria-expanded={open} onClick={() => setOpen(!open)}>
+              {university.title}
+            </button>
+          </h3>
+          {open && <TowerHall />}
           <ul className="campus">
             {university.roles.map((role) => entry(role, "h4"))}
             {detailed

@@ -1,3 +1,4 @@
+import { createMahseer } from "@/lib/mahseer";
 import { bloom, swung } from "@/lib/marigold";
 import { LANDINGS } from "@/lib/offering-landings";
 import { arm, calyx, fingers, hand, head, loose, petals, size, stem, thumb } from "@/lib/offering-hand";
@@ -25,6 +26,7 @@ export function runOffering({ root, stage, surface, flower }: Parts) {
   const blossom = layer();
   const mirror = layer();
   const water = createWater(surface, mirror.canvas);
+  const shoal = water && createMahseer((x, y, force) => water.ring(x, y, force));
   const shapes = {
     hand: new Path2D(hand),
     thumb: new Path2D(thumb),
@@ -50,6 +52,8 @@ export function runOffering({ root, stage, surface, flower }: Parts) {
   let loosePetals: Petal[] = [];
   let dropped = false;
   let visible = false;
+  let afloat = false;
+  let calm = false;
   let frame = 0;
   let last = 0;
   let stale = true;
@@ -68,9 +72,12 @@ export function runOffering({ root, stage, surface, flower }: Parts) {
     colors = { hand: probe.fill, page: probe.backgroundColor, accent: probe.stroke };
     const dot = layer();
     dot.canvas.width = dot.canvas.height = 1;
-    dot.pen.fillStyle = probe.color;
-    dot.pen.fillRect(0, 0, 1, 1);
-    water?.tint([...dot.pen.getImageData(0, 0, 1, 1).data].slice(0, 3).map((n) => n / 255));
+    const mix = (color: string) => {
+      dot.pen.fillStyle = color;
+      dot.pen.fillRect(0, 0, 1, 1);
+      return [...dot.pen.getImageData(0, 0, 1, 1).data].slice(0, 3).map((n) => n / 255);
+    };
+    water?.tint(mix(probe.color), mix(colors.page)[0] < 0.5);
     painted = -1;
   };
 
@@ -95,7 +102,9 @@ export function runOffering({ root, stage, surface, flower }: Parts) {
     mirror.canvas.height = Math.round(height);
     offset = drawing.left - box.left;
     Object.assign(stage.style, { left: `${-MARGIN.left * unit}px`, top: `${-MARGIN.top * unit}px`, width: `${width}px`, height: `${height + below}px` });
-    water?.resize(box.width, box.height, Math.min(density, 1.5), { x: offset - MARGIN.left * unit, y: height, width, height }, MIRROR);
+    const pond = { left: Math.max(offset - drawing.width * 1.4, 0), right: box.width, height: below, unit };
+    water?.resize(box.width, box.height, Math.min(density, 1.5), { x: offset - MARGIN.left * unit, y: height, width, height }, MIRROR, pond);
+    shoal?.resize(pond, reduced.matches);
     painted = -1;
   };
 
@@ -262,7 +271,10 @@ export function runOffering({ root, stage, surface, flower }: Parts) {
     for (const petal of loosePetals) {
       const landed = petal.age >= petal.seconds;
       if (!landed) petal.age += seconds;
-      if (!landed && petal.age >= petal.seconds && !petal.leaving) ringAt(petal.x, petal.y, 0.7);
+      if (!landed && petal.age >= petal.seconds && !petal.leaving) {
+        ringAt(petal.x, petal.y, 0.7);
+        shoal?.notice(offset + petal.x * unit, petal.y * unit, true);
+      }
       if (petal.leaving) petal.seen -= seconds * 1.6;
       falling ||= petal.age < petal.seconds || petal.leaving;
     }
@@ -273,6 +285,10 @@ export function runOffering({ root, stage, surface, flower }: Parts) {
   const tick = (now: number) => {
     frame = 0;
     if (!visible) return;
+    if (calm && now - last < 30) {
+      frame = requestAnimationFrame(tick);
+      return;
+    }
     const seconds = clamp((now - last) / 1000, 0.001, 0.05);
     last = now;
     const moving = move(seconds, now);
@@ -280,10 +296,15 @@ export function runOffering({ root, stage, surface, flower }: Parts) {
     if (redraw) paint();
     stale = moving;
     const rippling = water?.step(seconds) ?? false;
-    water?.draw(redraw);
-    if (moving || rippling || stale) frame = requestAnimationFrame(tick);
+    if (water && shoal) {
+      if (afloat) shoal.step(seconds);
+      water.draw(redraw, shoal.shape());
+    }
+    calm = !moving && !rippling;
+    if (!calm || (shoal && afloat)) frame = requestAnimationFrame(tick);
   };
   const wake = () => {
+    calm = false;
     if (frame || !visible) return;
     if (reduced.matches) return stale ? rest() : undefined;
     last = performance.now();
@@ -301,7 +322,7 @@ export function runOffering({ root, stage, surface, flower }: Parts) {
     loosePetals.forEach((petal) => { petal.age = petal.seconds; });
     water?.still();
     paint();
-    water?.draw(true);
+    if (shoal) water?.draw(true, shoal.shape());
     stale = false;
   };
   const refresh = () => {
@@ -363,11 +384,15 @@ export function runOffering({ root, stage, surface, flower }: Parts) {
     if (y < -20 || (!pressed && (event.pointerType !== "mouse" || now - trail.at < 130 || Math.hypot(x - trail.x, y - trail.y) < 26))) return;
     trail = { x, y, at: now };
     water.ring(x, y, pressed ? 0.9 : 0.28);
+    if (pressed) shoal?.notice(x, y, false);
     wake();
   };
 
-  const watch = new IntersectionObserver(([entry]) => {
-    visible = entry.isIntersecting;
+  const watch = new IntersectionObserver((entries) => {
+    for (const { target, isIntersecting } of entries) {
+      if (target === root) visible = isIntersecting;
+      else afloat = isIntersecting;
+    }
     if (visible) wake();
   });
   const resize = new ResizeObserver(refresh);
@@ -384,11 +409,12 @@ export function runOffering({ root, stage, surface, flower }: Parts) {
     open = goal();
     dropped = false;
     paint();
-    water?.draw(true);
+    if (shoal) water?.draw(true, shoal.shape());
   }
   root.dataset.live = "true";
 
   watch.observe(root);
+  watch.observe(surface);
   resize.observe(root);
   theme.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
   const listening = new AbortController();

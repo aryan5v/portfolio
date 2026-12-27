@@ -5,10 +5,15 @@ import { Frame, Site } from "@/components/site-shell";
 import { StructuredData } from "@/components/structured-data";
 import { person } from "@/lib/site";
 import { papers } from "@/lib/profile";
+import { sharing } from "@/lib/sharing";
+
+const title = "info | aryan kumar";
+const description = "aryan kumar’s research, background and contact details.";
 
 export const metadata: Metadata = {
-  title: "info | aryan kumar",
-  description: "aryan kumar’s research, background and contact details.",
+  title,
+  description,
+  ...sharing("info", title, description, "/info/"),
   alternates: { canonical: "/info/", types: { "text/markdown": "/info.md" } },
 };
 

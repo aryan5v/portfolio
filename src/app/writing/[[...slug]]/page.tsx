@@ -9,6 +9,7 @@ import { metadata as labMetadata } from "@/app/blogs/page";
 import { LocalDate, Text, Topic } from "@/components/language";
 import { StructuredData } from "@/components/structured-data";
 import { absolute, person } from "@/lib/site";
+import { sharing } from "@/lib/sharing";
 import "katex/dist/katex.min.css";
 
 type Props = { params: Promise<{ slug?: string[] }> };
@@ -31,17 +32,13 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
   const title = post?.title ?? "writing";
   const description = post ? post.description ?? null : "aryan kumar's own writing.";
   const url = post ? `/writing/${post.slug}/` : "/writing/";
-  const shared = { title, description: description ?? undefined };
   return {
     title: `${title} | aryan kumar`,
     description,
     alternates: { canonical: url, types: {
       "text/markdown": post ? `/markdown/post-${post.slug}.md` : "/markdown/writing.md",
     } },
-    openGraph: post
-      ? { ...shared, url, siteName: "aryan kumar", type: "article", publishedTime: post.date.toISOString() }
-      : { ...shared, url, siteName: "aryan kumar", type: "website" },
-    twitter: { ...shared, card: "summary" },
+    ...sharing(post ? `post-${post.slug}` : "writing", title, description ?? undefined, url, post?.date),
   };
 }
 

@@ -9,7 +9,9 @@
     "lint": "eslint"
   },
   "dependencies": {
+    "@napi-rs/canvas": "^1.2.1",
     "@types/hast": "^3.0.5",
+    "geist": "^1.10.0",
     "github-slugger": "^2.0.0",
     "gray-matter": "^4.0.3",
     "hast-util-to-string": "^3.0.1",

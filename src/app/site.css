@@ -64,6 +64,22 @@ body:has(.site) { background: none; }
 .site .entries li { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 2rem; margin-top: 1.25rem; }
 .site .entries :is(h3, h4) { font-size: 1rem; line-height: 1.5; font-weight: 400; text-wrap: pretty; }
 .site .campus { grid-column: 1 / -1; padding-inline-start: 1.25rem; }
+.site .university { cursor: pointer; text-underline-offset: .22em; }
+.site .university:is(:hover, :focus-visible) { text-decoration: underline 1px var(--accent); }
+.site .tower { grid-column: 1 / -1; width: 12rem; max-width: 100%; margin-top: 1rem; color: var(--accent); }
+.site .portrait { display: block; width: 88px; height: 88px; border-radius: 10px; }
+.info .portrait { float: right; margin: .875rem 0 .5rem 1.5rem; }
+.home .intro { position: relative; }
+.home .greeting picture { position: absolute; z-index: 2; width: clamp(60px, 100vw - 262px, 88px); left: min(100% - 60px, 14.5rem); bottom: calc(100% + .5rem); pointer-events: none; }
+.home .greeting img { width: 100%; height: auto; }
+@media (min-width: 88rem) {
+  .home .greeting picture { left: -6.75rem; top: -.5rem; bottom: auto; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .site .tower path { stroke-dasharray: 1; animation: draw-tower 2.8s ease-in-out both; }
+  .home .greeting picture { animation: arrive 150ms ease-out; }
+}
+@keyframes draw-tower { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
 .site .campus h4:only-child { grid-column: 1 / -1; }
 .site [aria-labelledby="background"] .date { align-self: start; white-space: nowrap; }
 .site .entries li p { grid-column: 1 / -1; margin-top: .375rem; text-wrap: pretty; font-size: .875rem; line-height: 1.55; color: var(--quiet); }

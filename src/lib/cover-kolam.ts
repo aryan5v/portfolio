@@ -34,8 +34,11 @@ export function coverKolam(slug: string, wide: boolean) {
   };
   const curves = points.map(([x, y], i) => `Q${x.toFixed(1)} ${y.toFixed(1)} ${midpoint(i)}`);
 
+  const x = +across.toFixed(1);
+  const y = +(reach + 30).toFixed(1);
   return {
+    x, y, tilt, scale,
     path: `M${midpoint(points.length - 1)}${curves.join("")}Z`,
-    place: `translate(${across.toFixed(1)} ${(reach + 30).toFixed(1)}) rotate(${tilt}) scale(${scale.toFixed(3)}) translate(-500 -500)`,
+    place: `translate(${x} ${y}) rotate(${tilt}) scale(${scale.toFixed(3)}) translate(-500 -500)`,
   };
 }
