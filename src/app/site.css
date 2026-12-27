@@ -64,6 +64,7 @@ body:has(.site) { background: none; }
 .site .entries li { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 2rem; margin-top: 1.25rem; }
 .site .entries :is(h3, h4) { font-size: 1rem; line-height: 1.5; font-weight: 400; text-wrap: pretty; }
 .site .campus { grid-column: 1 / -1; padding-inline-start: 1.25rem; }
+.site .campus h4:only-child { grid-column: 1 / -1; }
 .site [aria-labelledby="background"] .date { align-self: start; white-space: nowrap; }
 .site .entries li p { grid-column: 1 / -1; margin-top: .375rem; text-wrap: pretty; font-size: .875rem; line-height: 1.55; color: var(--quiet); }
 :is(.home, .info) section + section { margin-top: clamp(3.25rem, 8vh, 5rem); }

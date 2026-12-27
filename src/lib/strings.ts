@@ -24,6 +24,7 @@ export const strings = {
   fastvideo: ["attention kernels, 4-bit training and serving, so large video models run on one gpu or a mac.", "अटेंशन कर्नेल, 4-बिट ट्रेनिंग और सर्विंग पर काम किया, ताकि बड़े वीडियो मॉडल एक ही GPU या Mac पर चलें।"],
   dreamverse: ["contributor. ai filmmaking on your own gpus.", "अपने GPU पर AI से फ़िल्में बनाने वाला टूल। मैंने भी इसमें हाथ बँटाया।"],
   background: ["background", "अब तक"],
+  campusJobs: ["library assistant, orientation leader, student ambassador, spartan spark leader", "लाइब्रेरी असिस्टेंट, ओरिएंटेशन लीडर, स्टूडेंट एम्बैसडर, Spartan Spark लीडर"],
   away: ["away from the keyboard", "कीबोर्ड से दूर"],
   madrid: ["real madrid", "रियल मैड्रिड"],
   ronaldo: ["ronaldo", "रोनाल्डो"],
@@ -73,7 +74,6 @@ export type Label = keyof typeof strings;
 
 export type BackgroundEntry = {
   title: string;
-  shortTitle?: [string, string];
   href?: string;
   date?: string;
   detail: string;
@@ -109,9 +109,10 @@ export const university = {
       detail: "used formula sae car telemetry to predict tire slip ratio.",
       hi: ["डेटा और सॉफ़्टवेयर इंजीनियर, Spartan Racing", "मई 2024 – अगस्त 2025", "Formula SAE कार के सेंसर डेटा से प्रेडिक्ट किया कि टायर कितना स्लिप करेंगे।"],
     },
+  ] satisfies BackgroundEntry[],
+  campusJobs: [
     {
       title: "interlibrary loan student assistant",
-      shortTitle: ["library assistant, interlibrary loan", "लाइब्रेरी असिस्टेंट, इंटरलाइब्रेरी लोन"],
       date: "apr 2023 – feb 2024",
       detail: "handled interlibrary loans at king library.",
       hi: ["इंटरलाइब्रेरी लोन स्टूडेंट असिस्टेंट", "अप्रैल 2023 – फ़रवरी 2024", "किंग लाइब्रेरी में दूसरी लाइब्रेरी से किताबें मँगाने और भेजने में मदद की।"],
@@ -123,7 +124,6 @@ export const university = {
     },
     {
       title: "student ambassador (campus tours)",
-      shortTitle: ["student ambassador", "स्टूडेंट एम्बैसडर"],
       detail: "led campus tours and answered visitors’ questions about student life.",
       hi: ["स्टूडेंट एम्बैसडर (कैंपस टूर)", undefined, "लोगों को कैंपस घुमाया और कॉलेज लाइफ़ से जुड़े सवालों के जवाब दिए।"],
     },

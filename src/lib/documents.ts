@@ -40,7 +40,7 @@ export const info = section(
   [
     ...background.map(experience),
     `- ${link(university.title, university.href)}`,
-    ...university.roles.map((role) => `  ${experience(role)}`),
+    ...[...university.roles, ...university.campusJobs].map((role) => `  ${experience(role)}`),
   ].join("\n"),
   "## Open source",
   openSource,

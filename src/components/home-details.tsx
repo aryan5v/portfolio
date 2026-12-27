@@ -21,8 +21,7 @@ export function Introduction({ home = false }: { home?: boolean }) {
 export function Experience({ detailed = false }: { detailed?: boolean }) {
   const { hindi, t } = useLanguage();
   function entry(row: BackgroundEntry, Heading: "h3" | "h4") {
-    const [fullTitle, date, detail] = hindi ? row.hi : [row.title, row.date, row.detail];
-    const title = !detailed && row.shortTitle ? row.shortTitle[hindi ? 1 : 0] : fullTitle;
+    const [title, date, detail] = hindi ? row.hi : [row.title, row.date, row.detail];
     return (
       <li key={row.title}>
         <Heading>{row.href ? <a href={row.href}>{title}</a> : title}</Heading>
@@ -38,7 +37,12 @@ export function Experience({ detailed = false }: { detailed?: boolean }) {
         {background.map((row) => entry(row, "h3"))}
         <li>
           <h3><a href={university.href} lang="en">{university.title}</a></h3>
-          <ul className="campus">{university.roles.map((role) => entry(role, "h4"))}</ul>
+          <ul className="campus">
+            {university.roles.map((role) => entry(role, "h4"))}
+            {detailed
+              ? university.campusJobs.map((role) => entry(role, "h4"))
+              : <li><h4>{t("campusJobs")}</h4></li>}
+          </ul>
         </li>
       </ul>
     </section>
